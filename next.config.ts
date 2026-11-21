@@ -1,7 +1,7 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
-import { type QueryRewrite, queryRewrites } from "@/lib/query-routes";
+import { type QueryRewrite, queryRewrites } from "@/lib/routing/query-routes";
 
 /**
  * Whether this is the GitHub Pages demo build. The default build is a full Next.js server app: dynamic routes, ISR, and
@@ -78,7 +78,7 @@ const nextConfig: NextConfig = {
         // `headers()` and `rewrites()` are server features; a static export would silently ignore them.
         headers: (): Promise<HeaderRule[]> => Promise.resolve([{ source: "/:path*", headers: [...SECURITY_HEADERS] }]),
         // Sends a URL with a view in its query string to that route's on-demand `/query` twin, so the route itself can
-        // stay static. See src/lib/query-routes.ts.
+        // stay static. See src/lib/routing/query-routes.ts.
         rewrites: (): Promise<{ beforeFiles: QueryRewrite[] }> => Promise.resolve({ beforeFiles: queryRewrites() }),
       }),
 };

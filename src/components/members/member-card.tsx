@@ -10,7 +10,7 @@ import {
   type MemberDirectoryEntry,
   partyTintClass,
 } from "@/lib/congress/members/model";
-import { memberHref } from "@/lib/routes";
+import { memberHref } from "@/lib/routing/routes";
 
 /** Props for {@link MemberCard}. */
 type MemberCardProps = {

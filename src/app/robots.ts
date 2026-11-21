@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { getCurrentCongress } from "@/lib/congress/current-congress";
-import { QUERY_ROUTE_PREFIX, QUERY_ROUTES, type QueryRoute } from "@/lib/query-routes";
+import { QUERY_ROUTE_PREFIX, QUERY_ROUTES, type QueryRoute } from "@/lib/routing/query-routes";
 import { getSiteUrl } from "@/lib/site";
 
 /**
@@ -88,7 +88,7 @@ export const AI_TRAINING_CRAWLERS: readonly string[] = [
  * - AI training crawlers are refused the whole site, and every other crawler a concluded Congress's bill records.
  *
  * @returns The robots rules and a pointer to the generated sitemap.
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  * @see AI_TRAINING_CRAWLERS
  * @see billRecordRules
  */

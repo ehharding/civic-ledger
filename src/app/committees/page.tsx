@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import type { JSX } from "react";
 
 import { COMMITTEES_METADATA, renderCommitteesRoute } from "@/app/committees/render";
-import { NO_SEARCH_PARAMS } from "@/lib/search-params";
+import { NO_SEARCH_PARAMS } from "@/lib/routing/search-params";
 
 /**
  * The route segment's data-cache window. This route never reads its query, so it is prerendered and regenerated at most
  * once per window. A URL carrying one of the directory's params is rewritten to `/query/committees` instead, which
  * renders on demand.
  *
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export const revalidate: number = 300;
 

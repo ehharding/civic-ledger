@@ -14,7 +14,7 @@ import {
 } from "@/lib/congress/members/model";
 import { previewMemberProfiles } from "@/lib/congress/upstream/fixtures";
 import { notFoundMetadata, pageMetadata } from "@/lib/metadata";
-import { memberHref } from "@/lib/routes";
+import { memberHref } from "@/lib/routing/routes";
 
 /** This route's pattern, as a refused render names it. */
 const MEMBER_ROUTE: string = "/members/[bioguideId]";

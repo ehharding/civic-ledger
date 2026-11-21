@@ -32,7 +32,7 @@ export type FacetOption<Value> = {
 };
 
 /**
- * Cap on the free-text query any directory carries in its URL. Matches {@link MAX_QUERY_LENGTH} in `api-query.ts`, but
+ * Cap on the free-text query any directory carries in its URL. Matches {@link MAX_QUERY_LENGTH} in `api/query.ts`, but
  * restated so the browser doesn't pull in that module's zod dependency.
  */
 export const MAX_DIRECTORY_QUERY_LENGTH: number = 200;

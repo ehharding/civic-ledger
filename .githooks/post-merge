@@ -1,0 +1,8 @@
+#!/bin/sh
+# After a pull or merge, says when the lockfile or the Node version moved, which a stale install otherwise reports only
+# as a confusing failure later.
+. "$(dirname "$0")/lib.sh"
+changed=$(git diff --name-only ORIG_HEAD HEAD 2>/dev/null)
+echo "$changed" | grep -qx "pnpm-lock.yaml" && echo "[post-merge] pnpm-lock.yaml changed. Run \`pnpm install\`." >&2
+echo "$changed" | grep -qx ".nvmrc" && warn_node_mismatch post-merge
+exit 0

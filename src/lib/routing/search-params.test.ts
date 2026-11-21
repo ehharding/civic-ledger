@@ -15,7 +15,7 @@ import {
   resolveCommitteeDirectoryQuery,
   resolveCommitteeRecordsQuery,
   resolveMemberDirectoryQuery,
-} from "@/lib/search-params";
+} from "@/lib/routing/search-params";
 
 /** Wraps params the way a Next.js route hands them over — as a promise. */
 function route(params: RouteSearchParams): Promise<RouteSearchParams> {

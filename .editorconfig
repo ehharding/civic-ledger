@@ -1,0 +1,17 @@
+# Baseline whitespace for every editor, including for the files Biome doesn't format (the shell hooks in .githooks,
+# workflow YAML). Biome is still the authority for what it formats: biome.jsonc doesn't set `useEditorconfig`, so it
+# never reads this file, and the values here match its own (two-space indent, LF, 120 columns).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 120
+
+# A trailing double space is a hard line break in Markdown.
+[*.md]
+trim_trailing_whitespace = false

@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/directory-controls";
 import { type BillSearchState, useBillSearch } from "@/hooks/use-bill-search";
 import { useDirectoryUrlSync } from "@/hooks/use-directory-url-sync";
-import { type BillPageResponse, billPageRequestUrl, readApiResponse } from "@/lib/api-contract";
+import { type BillPageResponse, billPageRequestUrl, readApiResponse } from "@/lib/api/contract";
 import {
   billIdentityKey,
   billStageLabels,

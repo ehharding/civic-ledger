@@ -9,7 +9,7 @@ import {
 } from "@/app/bills/[congress]/render";
 import type { LegislativeBill } from "@/lib/congress/bills/model";
 import { previewBills } from "@/lib/congress/upstream/fixtures";
-import { NO_SEARCH_PARAMS } from "@/lib/search-params";
+import { NO_SEARCH_PARAMS } from "@/lib/routing/search-params";
 
 /**
  * The *longest* this route is cached: one day. The current Congress's list fetch shortens that to five minutes; the
@@ -18,7 +18,7 @@ import { NO_SEARCH_PARAMS } from "@/lib/search-params";
  *
  * This route never reads its query; `?q=` or `?stage=` URLs are rewritten to `/query/bills/[congress]`.
  *
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export const revalidate: number = 86_400;
 

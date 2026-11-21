@@ -1,0 +1,22 @@
+#!/bin/sh
+# Holds commit subjects to the form the history already uses: `type: summary` or `type(scope): summary`, with an
+# optional `!` for a breaking change. Git's own generated subjects (merges, reverts, fixups) pass untouched.
+subject=$(sed -n '/^[^#]/{p;q;}' "$1")
+
+case "$subject" in
+  "Merge "* | "Revert "* | "fixup! "* | "squash! "* | "amend! "*) exit 0 ;;
+esac
+
+types="feat|fix|chore|deps|docs|test|refactor|perf|ci|build|revert"
+
+if ! printf '%s\n' "$subject" | grep -Eq "^($types)(\([a-z0-9-]+\))?!?: [^ ]"; then
+  {
+    echo "[commit-msg] The subject should read \`type: summary\` or \`type(scope): summary\`, where type is one of:"
+    echo "  $(echo "$types" | sed 's/|/, /g')"
+    echo ""
+    echo "  Got: $subject"
+    echo ""
+    echo "Your message is kept in .git/COMMIT_EDITMSG. Skip once with \`git commit --no-verify\`."
+  } >&2
+  exit 1
+fi

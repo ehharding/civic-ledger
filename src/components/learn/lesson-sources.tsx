@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 
 import { OutboundLink } from "@/components/ui/outbound-link";
-import type { LessonSource } from "@/lib/lessons";
+import type { LessonSource } from "@/lib/learn/lessons";
 
 /** Props for {@link LessonSources}. */
 type LessonSourcesProps = {

@@ -1,6 +1,6 @@
 import { cache } from "react";
 
-import type { BillSearchResponse } from "@/lib/api-contract";
+import type { BillSearchResponse } from "@/lib/api/contract";
 import {
   type BillAction,
   type BillRouteParams,
@@ -65,28 +65,7 @@ import { formatOrdinal } from "@/lib/format";
  * @see upstream/mappers.ts for the upstream-to-internal translation they all run their results through.
  */
 
-/**
- * The bill list endpoint's "most recently touched first" order, which every bill-list request asks for. Required rather
- * than left to the default, because `/v3/bill/{congress}` otherwise returns *ascending* latest-action order — a
- * Congress's least active bills — and every surface in this app leads with what is current. It is also the only sort
- * that endpoint honors, so there is nothing for a caller to choose.
- *
- * **The separator is a space.** The docs' `updateDate+desc` is the URL-encoded form; passing it as a value sends `%2B`,
- * which the API silently ignores, returning an unsorted page. Spelled once here and pinned by the `sort` assertions in
- * `reads.test.ts`.
- *
- * `updateDate` (the only sortable field) is when Congress.gov last touched the row, not legislative activity, so the
- * home page re-sorts.
- *
- * @see compareBillsByActivity
- */
-const RECENTLY_UPDATED_FIRST: string = "updateDate desc";
-
-/** Max bills fetched per Congress when sweeping for a search — the API's own per-request ceiling. */
-const SEARCH_PAGE_LIMIT: number = MAX_API_PAGE_SIZE;
-
-/** Max bills returned from a single search, across every Congress swept together. */
-const MAX_SEARCH_RESULTS: number = 60;
+// Preview fallbacks: what a read answers with when there's no key or no answer.
 
 /** The notice on a render that fell back to preview data because Congress.gov didn't answer. */
 const LIVE_UNAVAILABLE_NOTICE: string = "Live records are temporarily unavailable, so preview records are shown.";
@@ -111,6 +90,25 @@ function findPreviewBill(input: BillRouteParams): LegislativeBill | undefined {
 function previewBillsForCongress(congress: number): LegislativeBill[] {
   return previewBills.filter((bill: LegislativeBill): boolean => bill.congress === congress);
 }
+
+// List requests: one page of a Congress's bills, which every directory and search read is built from.
+
+/**
+ * The bill list endpoint's "most recently touched first" order, which every bill-list request asks for. Required rather
+ * than left to the default, because `/v3/bill/{congress}` otherwise returns *ascending* latest-action order — a
+ * Congress's least active bills — and every surface in this app leads with what is current. It is also the only sort
+ * that endpoint honors, so there is nothing for a caller to choose.
+ *
+ * **The separator is a space.** The docs' `updateDate+desc` is the URL-encoded form; passing it as a value sends `%2B`,
+ * which the API silently ignores, returning an unsorted page. Spelled once here and pinned by the `sort` assertions in
+ * `reads.test.ts`.
+ *
+ * `updateDate` (the only sortable field) is when Congress.gov last touched the row, not legislative activity, so the
+ * home page re-sorts.
+ *
+ * @see compareBillsByActivity
+ */
+const RECENTLY_UPDATED_FIRST: string = "updateDate desc";
 
 /** One request for a page of a Congress's bill list. */
 type BillPageRequest = {
@@ -151,6 +149,8 @@ async function fetchBillsPage(input: BillPageRequest): Promise<LegislativeBill[]
 
   return mapUsable(result.data.bills, mapCongressBill);
 }
+
+// Directory snapshots.
 
 /**
  * Fetches the first page of a specific Congress's bills — the implementation behind both {@link getCongressSnapshot}
@@ -235,6 +235,8 @@ export async function getMoreBills(
   return bills ?? [];
 }
 
+// A single bill.
+
 /** What {@link getBillById} resolved: the bill (if any), whether that came from live or preview data, and when. */
 export type BillLookupResult = {
   /** The bill, or `undefined` for "no such record" (a 404). */
@@ -317,6 +319,8 @@ async function lookUpBill(input: BillRouteParams): Promise<BillLookupResult> {
   };
 }
 
+// A bill's own collections.
+
 /**
  * Fetches every CRS summary on file for a bill, most recent first — one per stage the text has reached.
  *
@@ -392,6 +396,14 @@ export async function getBillTextVersions(input: BillRouteParams): Promise<BillS
     dateKey: "date",
   });
 }
+
+// Search.
+
+/** Max bills fetched per Congress when sweeping for a search — the API's own per-request ceiling. */
+const SEARCH_PAGE_LIMIT: number = MAX_API_PAGE_SIZE;
+
+/** Max bills returned from a single search, across every Congress swept together. */
+const MAX_SEARCH_RESULTS: number = 60;
 
 /**
  * The search a reader gets without Congress.gov: the preview fixtures, filtered. Reports no Congress as searched, since

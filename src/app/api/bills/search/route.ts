@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 
-import { BILL_API_PARAMS, type BillSearchResponse } from "@/lib/api-contract";
-import { parseQueryParam } from "@/lib/api-query";
+import { BILL_API_PARAMS, type BillSearchResponse } from "@/lib/api/contract";
+import { EDGE_CACHE_CONTROL } from "@/lib/api/edge-cache";
+import { parseQueryParam } from "@/lib/api/query";
 import { getSearchResults } from "@/lib/congress/client";
-import { EDGE_CACHE_CONTROL } from "@/lib/edge-cache";
 
 // NOTE: like /api/bills, this reads the request URL (the `q` query param), which a static export can't do — there's no
 // server left at request time. It lives under the same src/app/api/bills directory, so the static-demo build's

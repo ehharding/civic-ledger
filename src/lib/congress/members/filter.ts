@@ -292,7 +292,7 @@ export const DEFAULT_MEMBER_DIRECTORY_QUERY: MemberDirectoryQuery = {
  *
  * @param raw - The raw param value, or `null`/`undefined` when absent.
  * @returns The chamber, or {@link ANY_FACET} for anything unrecognized — a hand-edited or stale URL degrades to "both
- *   chambers" rather than to an error or an empty grid, the same contract `src/lib/api-query.ts` holds its params to.
+ *   chambers" rather than to an error or an empty grid, the same contract `src/lib/api/query.ts` holds its params to.
  */
 export function parseChamberFilter(raw: string | null | undefined): ChamberFilter {
   return parseEnumParam(raw, congressChambers, ANY_FACET);

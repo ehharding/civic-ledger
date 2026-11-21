@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from "vitest";
 import BillPage, { generateMetadata, generateStaticParams } from "@/app/bills/[congress]/[type]/[number]/page";
 import { type BillRouteParams, type LegislativeBill, NO_LATEST_ACTION_TEXT } from "@/lib/congress/bills/model";
 import { firstPreviewBill, previewBills } from "@/lib/congress/upstream/fixtures";
-import { billHref } from "@/lib/routes";
+import { billHref } from "@/lib/routing/routes";
 import { jsonResponse, stubLiveApi } from "@/test/congress-api";
 import { expectNotFound } from "@/test/next-not-found";
 import { readerText } from "@/test/reader-text";

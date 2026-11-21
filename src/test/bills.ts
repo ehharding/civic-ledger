@@ -1,4 +1,4 @@
-import type { BillSearchResponse } from "@/lib/api-contract";
+import type { BillSearchResponse } from "@/lib/api/contract";
 import type { LegislativeBill } from "@/lib/congress/bills/model";
 import { firstPreviewBill } from "@/lib/congress/upstream/fixtures";
 

@@ -29,6 +29,16 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
 
     /**
+     * Files and the tests inside them run in a random order, so a test that only passes because of what ran before it
+     * fails rather than waiting for a reorder to expose it. A failing run prints `Running tests with seed "…"`;
+     * `pnpm test --sequence.seed=<seed>` replays that order exactly.
+     */
+    sequence: { shuffle: true },
+
+    // A test with no `expect` passes no matter what the code does — usually an assertion lost in a refactor.
+    expect: { requireAssertions: true },
+
+    /**
      * Keeps the app's own `[civic-ledger]` log lines out of the output: the "degrades rather than crashes" tests write
      * dozens on purpose, and the assertions beside them already prove the failure was handled. This only affects
      * printing — tests can still spy on and assert against those lines. What console output is *allowed* is enforced by
@@ -37,7 +47,9 @@ export default defineConfig({
     onConsoleLog: (log: string): boolean | undefined => (log.startsWith("[civic-ledger]") ? false : undefined),
     coverage: {
       provider: "v8",
-      reporter: ["text", "html", "lcov"],
+      // `skipEmpty` drops files with no statements — re-export modules such as the `/query` twins' `loading.tsx` and
+      // the `congress/client.ts` barrel — whose 0/0 would otherwise print as a row of zeros beside real gaps.
+      reporter: [["text", { skipEmpty: true }], "html", "lcov"],
       reportsDirectory: "./coverage",
       // Explicit so files no test imports still show up in the report.
       include: ["src/**/*.{ts,tsx}"],

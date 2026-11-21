@@ -7,7 +7,7 @@ import { previewPendingCopy, unavailableCopy } from "@/components/ui/empty-secti
 import { OutboundLink } from "@/components/ui/outbound-link";
 import { type BillAction, collectRecordedVotes, type RecordedVote } from "@/lib/congress/bills/model";
 import { formatDate, pluralize } from "@/lib/format";
-import { lessonHref } from "@/lib/routes";
+import { lessonHref } from "@/lib/routing/routes";
 
 /** Props for {@link RecordedVotes}. */
 type RecordedVotesProps = {

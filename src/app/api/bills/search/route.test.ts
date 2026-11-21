@@ -9,10 +9,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GET } from "@/app/api/bills/search/route";
-import type { BillSearchResponse } from "@/lib/api-contract";
-import { MAX_QUERY_LENGTH } from "@/lib/api-query";
+import type { BillSearchResponse } from "@/lib/api/contract";
+import { EDGE_CACHE_CONTROL } from "@/lib/api/edge-cache";
+import { MAX_QUERY_LENGTH } from "@/lib/api/query";
 import { firstPreviewBill } from "@/lib/congress/upstream/fixtures";
-import { EDGE_CACHE_CONTROL } from "@/lib/edge-cache";
 import { type RouteReply, readRouteReply } from "@/test/api-route";
 
 const { getSearchResults } = vi.hoisted(() => ({ getSearchResults: vi.fn() }));

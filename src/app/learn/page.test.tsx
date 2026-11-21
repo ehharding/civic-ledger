@@ -11,8 +11,8 @@ import { describe, expect, it } from "vitest";
 
 import LearnPage, { metadata } from "@/app/learn/page";
 import { formatSpelledCount } from "@/lib/format";
-import { type GlossaryTerm, glossary, glossaryEntryId, glossaryHref } from "@/lib/glossary";
-import { lessons } from "@/lib/lessons";
+import { type GlossaryTerm, glossary, glossaryEntryId, glossaryHref } from "@/lib/learn/glossary";
+import { lessons } from "@/lib/learn/lessons";
 
 describe("LearnPage", (): void => {
   it("renders under a single page heading, inside the site chrome", (): void => {

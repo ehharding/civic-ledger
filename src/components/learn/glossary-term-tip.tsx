@@ -13,7 +13,7 @@ import {
   useState,
 } from "react";
 
-import type { GlossaryTerm } from "@/lib/glossary";
+import type { GlossaryTerm } from "@/lib/learn/glossary";
 
 /** How close to an edge of the viewport the bubble is allowed to sit, in pixels. */
 const VIEWPORT_MARGIN: number = 8;

@@ -7,7 +7,7 @@ import { OutboundLink } from "@/components/ui/outbound-link";
 import { RecordLink } from "@/components/ui/record-link";
 import { type BillStage, billStageLabels, formatEnactedLaw, type LegislativeBill } from "@/lib/congress/bills/model";
 import { formatDate, formatOrdinal, pluralize } from "@/lib/format";
-import { memberHref } from "@/lib/routes";
+import { memberHref } from "@/lib/routing/routes";
 
 // The three sections at the top of a bill's page, read from the bill record itself (so never empty): what the bill is,
 // where it has got to, and what happened to it last.

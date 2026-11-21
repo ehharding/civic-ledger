@@ -23,7 +23,7 @@ import {
   type Subcommittee,
 } from "@/lib/congress/committees/model";
 import type { CommitteeRecordsResult } from "@/lib/congress/committees/records";
-import { committeeHref, lessonHref } from "@/lib/routes";
+import { committeeHref, lessonHref } from "@/lib/routing/routes";
 
 /** Props for {@link HistoryRow}. */
 type HistoryRowProps = {

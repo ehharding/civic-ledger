@@ -14,7 +14,7 @@ import { BILL_DIRECTORY_PARAMS } from "@/lib/congress/bills/search";
 import { COMMITTEE_DIRECTORY_PARAMS } from "@/lib/congress/committees/filter";
 import { COMMITTEE_RECORDS_PARAMS } from "@/lib/congress/committees/records";
 import { MEMBER_DIRECTORY_PARAMS } from "@/lib/congress/members/filter";
-import { QUERY_ROUTE_PREFIX, QUERY_ROUTES, type QueryRoute, queryRewrites } from "@/lib/query-routes";
+import { QUERY_ROUTE_PREFIX, QUERY_ROUTES, type QueryRoute, queryRewrites } from "@/lib/routing/query-routes";
 
 /** Every route's parser constant, by rewrite source. */
 const PARSER_PARAMS: Readonly<Record<string, Readonly<Record<string, string>>>> = {

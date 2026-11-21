@@ -423,8 +423,8 @@ does, both rendered on the page rather than kept in a doc:
 - **Every module ends with its sources**, each naming its publisher (`LessonSources`). The rule is primary sources
   only — house.gov, senate.gov, clerk.house.gov, congress.gov, and the National Archives' transcription of the
   Constitution — over https, no secondary explainers, nothing paywalled. A citation a reader cannot open is decoration.
-  Enforced in `src/lib/lessons.test.ts`, which checks the host, the scheme, the publisher, and that no lesson cites the
-  same document twice.
+  Enforced in `src/lib/learn/lessons.test.ts`, which checks the host, the scheme, the publisher, and that no lesson
+  cites the same document twice.
 - **Every module states what it leaves out**, in its own `limits` list. Each of these lessons is a simplification — that
   is what a lesson is — and a simplification that doesn't say so is just an inaccuracy. The panel sits between the last
   step and the sources, so a reader who skims still passes it.
@@ -434,9 +434,9 @@ direction.** The voting module is the sharp case. A lesson that under-claims is 
 reader told the app holds nothing would not go looking for what it does hold — so the module draws the actual line: the
 votes are named and linked here, the arithmetic is at the chambers.
 
-The glossary (`src/lib/glossary.ts`) is deliberately exempt. The line is length rather than rigor: a one-line definition
-of "cosponsor" is vocabulary, and a five-step account of how a chamber records a vote is a claim. What the glossary owes
-instead is coverage of the terms the lessons lean on.
+The glossary (`src/lib/learn/glossary.ts`) is deliberately exempt. The line is length rather than rigor: a one-line
+definition of "cosponsor" is vocabulary, and a five-step account of how a chamber records a vote is a claim. What the
+glossary owes instead is coverage of the terms the lessons lean on.
 
 ### A Definition Is Attached to the Record, Never Merged Into It
 

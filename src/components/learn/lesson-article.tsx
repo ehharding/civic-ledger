@@ -7,7 +7,7 @@ import { GlossaryProse } from "@/components/learn/glossary-prose";
 import { LessonSources } from "@/components/learn/lesson-sources";
 import { CalloutCard } from "@/components/ui/callout-card";
 import { DetailPanel } from "@/components/ui/detail-panel";
-import { type Lesson, type LessonStep, lessonNumber } from "@/lib/lessons";
+import { type Lesson, type LessonStep, lessonNumber } from "@/lib/learn/lessons";
 
 /** Props for {@link LessonArticle}. */
 type LessonArticleProps = {
@@ -17,7 +17,7 @@ type LessonArticleProps = {
 
 /**
  * The body of one learning module: header, numbered steps, an honest-limits panel, the citation list, and a "read this
- * next" callout. The content lives in `src/lib/lessons.ts`, so adding a module is a data edit, not a new page.
+ * next" callout. The content lives in `src/lib/learn/lessons.ts`, so adding a module is a data edit, not a new page.
  *
  * The limits panel is mandatory and accented: every lesson is a simplification, and this is where it says which one. A
  * reader skimming the steps still passes it on the way to the sources.

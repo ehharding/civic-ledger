@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import type { HealthResponse } from "@/lib/api-contract";
+import type { HealthResponse } from "@/lib/api/contract";
 import { getCongressApiKey } from "@/lib/congress/upstream/http";
 
 /**

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Lints and format-checks only the staged files: a second or so, and it catches what `pnpm lint` would fail on in CI
+# before it becomes a commit. It checks rather than fixes, since rewriting a partly staged file would stage changes you
+# didn't choose. `pnpm format` is the fix. Skip once with `git commit --no-verify`.
+. "$(dirname "$0")/lib.sh"
+require_pnpm pre-commit
+
+pnpm exec biome check --staged --no-errors-on-unmatched --error-on-warnings || {
+  echo "" >&2
+  echo "[pre-commit] Biome found issues in staged files. Run \`pnpm format\`, restage, and commit again." >&2
+  exit 1
+}

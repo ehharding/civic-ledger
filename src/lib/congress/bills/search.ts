@@ -1,4 +1,4 @@
-import type { BillSearchResponse } from "@/lib/api-contract";
+import type { BillSearchResponse } from "@/lib/api/contract";
 import { BILL_TYPE_CODES, type BillStage, billStages, type LegislativeBill } from "@/lib/congress/bills/model";
 import { EARLIEST_COVERED_CONGRESS, listCongresses } from "@/lib/congress/congress-history";
 import {

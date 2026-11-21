@@ -14,7 +14,7 @@ import CommitteePage, { generateMetadata, generateStaticParams } from "@/app/com
 import { type CommitteeRouteParams, renderCommitteeRoute } from "@/app/committees/[chamber]/[systemCode]/render";
 import { type CommitteeProfile, describeCommittee, type Subcommittee } from "@/lib/congress/committees/model";
 import { previewCommitteeProfiles } from "@/lib/congress/upstream/fixtures";
-import { committeeHref } from "@/lib/routes";
+import { committeeHref } from "@/lib/routing/routes";
 import { expectNotFound } from "@/test/next-not-found";
 
 /** The first preview committee — a House standing committee with two subcommittees. */

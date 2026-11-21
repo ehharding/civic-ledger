@@ -8,7 +8,7 @@
     "pnpm": ">=12.0.0"
   },
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "preview": "next build && next start --port 3001",
@@ -19,9 +19,11 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "check": "pnpm typecheck && pnpm lint && pnpm test:coverage",
+    "check": "pnpm typecheck && pnpm lint && pnpm check:biome-rules && pnpm test:coverage",
     "check:routes": "node scripts/check-route-rendering.mts",
-    "db:generate": "drizzle-kit generate"
+    "check:biome-rules": "node scripts/check-biome-info-rules.mts",
+    "db:generate": "drizzle-kit generate",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@sentry/nextjs": "^11.13.0",

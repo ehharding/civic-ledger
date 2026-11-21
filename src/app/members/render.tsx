@@ -13,7 +13,7 @@ import {
   type MemberDirectoryQuery,
 } from "@/lib/congress/members/filter";
 import { pageMetadata } from "@/lib/metadata";
-import { type RouteSearchParams, resolveMemberDirectoryQuery } from "@/lib/search-params";
+import { type RouteSearchParams, resolveMemberDirectoryQuery } from "@/lib/routing/search-params";
 
 /** The metadata `/members` and its `/query/members` twin share. Both canonicalize to `/members`. */
 export const MEMBERS_METADATA: Metadata = pageMetadata({
@@ -36,7 +36,7 @@ export const MEMBERS_METADATA: Metadata = pageMetadata({
  * @returns The directory page, narrowed to whatever the URL asked for, with all further filtering done in the browser.
  * @see getMemberDirectory
  * @see resolveMemberDirectoryQuery
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export async function renderMembersRoute(
   searchParams: Promise<RouteSearchParams>,

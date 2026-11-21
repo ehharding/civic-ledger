@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { JSX } from "react";
 
 import { MEMBERS_METADATA, renderMembersRoute } from "@/app/members/render";
-import { NO_SEARCH_PARAMS } from "@/lib/search-params";
+import { NO_SEARCH_PARAMS } from "@/lib/routing/search-params";
 
 /**
  * The route segment's data-cache window, declared as on `/bills` and `/committees` so all three directories state the
@@ -10,7 +10,7 @@ import { NO_SEARCH_PARAMS } from "@/lib/search-params";
  * window. A URL carrying one of the directory's params is rewritten to `/query/members` instead, which renders on
  * demand.
  *
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export const revalidate: number = 300;
 

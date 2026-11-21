@@ -8,7 +8,7 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { LessonSources } from "@/components/learn/lesson-sources";
-import type { LessonSource } from "@/lib/lessons";
+import type { LessonSource } from "@/lib/learn/lessons";
 
 const sources: LessonSource[] = [
   {

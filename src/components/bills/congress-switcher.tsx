@@ -5,7 +5,7 @@ import type { ChangeEvent, JSX } from "react";
 
 import type { CongressHistoryEntry } from "@/lib/congress/congress-history";
 import { formatOrdinal } from "@/lib/format";
-import { congressBillsHref } from "@/lib/routes";
+import { congressBillsHref } from "@/lib/routing/routes";
 
 /** Props for {@link CongressSwitcher}. */
 type CongressSwitcherProps = {

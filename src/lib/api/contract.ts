@@ -2,10 +2,10 @@ import type { CongressSnapshot, LegislativeBill } from "@/lib/congress/bills/mod
 
 /**
  * The response bodies and request URLs of this app's own API routes, declared once so the handler and its caller — the
- * browser, or for `/api/health` an external probe — share one type. `api-query.ts` parses the request side.
+ * browser, or for `/api/health` an external probe — share one type. `api/query.ts` parses the request side.
  *
  * Isomorphic: every type resolves through pure model code, so client components can import it without reaching the
- * server adapter, and without `api-query.ts`'s zod dependency. Response bodies aren't validated at runtime — they're
+ * server adapter, and without `api/query.ts`'s zod dependency. Response bodies aren't validated at runtime — they're
  * same-origin, and both callers already degrade on failure. {@link readApiResponse} is where that trust is placed.
  */
 

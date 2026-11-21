@@ -10,6 +10,8 @@ import { pluralize } from "@/lib/format";
  * stage, chamber, or committee type is: each renders the options and labels it's handed and reports what was picked.
  */
 
+// Controls: the search, filters, and sort a directory narrows itself with.
+
 /** Props for {@link DirectorySearch}. */
 type DirectorySearchProps = {
   /** The input's `id`, which ties it to its label. Must be unique within the page. */
@@ -242,6 +244,8 @@ export function ClearFiltersButton({ onClear }: ClearFiltersButtonProps): JSX.El
   );
 }
 
+// The empty state.
+
 /**
  * What the member and committee directories say when filters match nothing. The bill directory words its own, since it
  * filters by stage rather than chamber.
@@ -275,6 +279,8 @@ export function DirectoryEmptyState({ heading, body, onClear }: DirectoryEmptySt
     </div>
   );
 }
+
+// The result count.
 
 /** Props for {@link DirectoryResultCount}. */
 type DirectoryResultCountProps = {

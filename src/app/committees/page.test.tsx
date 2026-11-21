@@ -13,7 +13,7 @@ import CommitteesPage, { metadata } from "@/app/committees/page";
 import { renderCommitteesRoute } from "@/app/committees/render";
 import type { CommitteeSummary } from "@/lib/congress/committees/model";
 import { previewCommitteeDirectory } from "@/lib/congress/upstream/fixtures";
-import type { RouteSearchParams } from "@/lib/search-params";
+import type { RouteSearchParams } from "@/lib/routing/search-params";
 
 beforeEach((): void => {
   window.history.replaceState(null, "", "/committees");

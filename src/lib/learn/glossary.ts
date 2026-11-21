@@ -1,5 +1,7 @@
 import type { Route } from "next";
 
+// The glossary.
+
 /** A single civic-vocabulary entry rendered on the `/learn` page. */
 export type GlossaryTerm = {
   /** The word or phrase, in title case. */
@@ -132,6 +134,8 @@ export const glossary: GlossaryTerm[] = [
   },
 ];
 
+// Linking to an entry.
+
 /**
  * The DOM id `/learn` gives one glossary entry, and the fragment in-app references link to. Derived from the term so
  * the two can't disagree.
@@ -158,6 +162,8 @@ export function glossaryEntryId(term: string): string {
 export function glossaryHref(term: string): Route {
   return `/learn#${glossaryEntryId(term)}` as Route;
 }
+
+// Finding terms in prose.
 
 /** One run of text produced by {@link annotateGlossaryTerms}: ordinary prose, or an occurrence of a glossary term. */
 export type GlossarySegment = {

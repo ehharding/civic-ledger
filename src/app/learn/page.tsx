@@ -8,8 +8,8 @@ import { LessonIndex } from "@/components/learn/lesson-index";
 import { CalloutCard } from "@/components/ui/callout-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { formatSpelledCount } from "@/lib/format";
-import { type GlossaryTerm, glossary, glossaryEntryId } from "@/lib/glossary";
-import { lessons } from "@/lib/lessons";
+import { type GlossaryTerm, glossary, glossaryEntryId } from "@/lib/learn/glossary";
+import { lessons } from "@/lib/learn/lessons";
 import { pageMetadata } from "@/lib/metadata";
 
 /** The route's title, description, and canonical path. */

@@ -10,7 +10,7 @@ import type { ComponentProps } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { RecordLink, type RecordLinkProps } from "@/components/ui/record-link";
-import { billHref, memberHref } from "@/lib/routes";
+import { billHref, memberHref } from "@/lib/routing/routes";
 
 const { linkProps } = vi.hoisted(() => ({ linkProps: vi.fn() }));
 

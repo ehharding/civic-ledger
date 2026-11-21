@@ -250,7 +250,7 @@ test("opening a bill card leads to a detail page with the official-record link",
  * This app's own two API routes, checked against a running server.
  *
  * `BillDirectory`'s unit tests cover both call sites thoroughly, but they cover them against a `fetch` those tests
- * wrote the response for — the half that cannot disagree. `src/lib/api-contract.ts` settles the other half at compile
+ * wrote the response for — the half that cannot disagree. `src/lib/api/contract.ts` settles the other half at compile
  * time, since the handler and the caller annotate one shared declaration; what is left for a browser to answer is
  * whether the running route actually replies in it.
  */
@@ -521,9 +521,9 @@ test("a defined term in a lesson explains itself and leads to its glossary entry
 });
 
 // A narrowed directory URL is served by the route's on-demand `/query` twin, through a rewrite, so that the plain route
-// can stay static (src/lib/query-routes.ts). These pin the two things that arrangement has to preserve: the server, not
-// the browser, does the narrowing, and leaving a narrowed view for the plain route, which is now a *different* route
-// underneath, still lands on the unfiltered page.
+// can stay static (src/lib/routing/query-routes.ts). These pin the two things that arrangement has to preserve: the
+// server, not the browser, does the narrowing, and leaving a narrowed view for the plain route, which is now a
+// *different* route underneath, still lands on the unfiltered page.
 //
 // The first is asserted on the raw HTML response rather than on a rendered page, because that is the only place it can
 // be told apart from the browser narrowing after hydration — which `useDirectoryUrlSync` would do for a static page

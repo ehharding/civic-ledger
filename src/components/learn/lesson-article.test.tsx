@@ -9,7 +9,7 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { LessonArticle } from "@/components/learn/lesson-article";
-import { type Lesson, type LessonStep, lessonNumber, lessons } from "@/lib/lessons";
+import { type Lesson, type LessonStep, lessonNumber, lessons } from "@/lib/learn/lessons";
 import { readerText } from "@/test/reader-text";
 
 describe("LessonArticle", (): void => {

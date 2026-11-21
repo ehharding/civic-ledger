@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs `pnpm check` — the same typecheck, lint, Biome rule check, and coverage-gated test run as CI's first step — so a
+# failure costs about ten seconds here instead of a CI round trip and a follow-up commit. The build and the browser
+# tests stay in CI. Skip once with `git push --no-verify`.
+. "$(dirname "$0")/lib.sh"
+require_pnpm pre-push
+warn_node_mismatch pre-push
+
+# Pushing only branch deletions sends no code; reading stdin also keeps git from seeing a broken pipe.
+code=0
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  case "$local_sha" in *[!0]*) code=1 ;; esac
+done
+[ "$code" = 1 ] || exit 0
+
+pnpm check || {
+  echo "" >&2
+  echo "[pre-push] \`pnpm check\` failed, so nothing was pushed. Fix it, or push with --no-verify to skip." >&2
+  exit 1
+}

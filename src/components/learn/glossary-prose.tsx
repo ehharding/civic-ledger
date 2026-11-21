@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 
 import { GlossaryTermTip } from "@/components/learn/glossary-term-tip";
-import { annotateGlossaryTerms, type GlossarySegment, glossaryHref } from "@/lib/glossary";
+import { annotateGlossaryTerms, type GlossarySegment, glossaryHref } from "@/lib/learn/glossary";
 
 /** Props for {@link GlossaryProse}. */
 type GlossaryProseProps = {

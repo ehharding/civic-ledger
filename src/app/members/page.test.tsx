@@ -13,7 +13,7 @@ import MembersPage, { metadata } from "@/app/members/page";
 import { renderMembersRoute } from "@/app/members/render";
 import type { MemberDirectoryEntry } from "@/lib/congress/members/model";
 import { previewMemberDirectory } from "@/lib/congress/upstream/fixtures";
-import type { RouteSearchParams } from "@/lib/search-params";
+import type { RouteSearchParams } from "@/lib/routing/search-params";
 
 beforeEach((): void => {
   window.history.replaceState(null, "", "/members");

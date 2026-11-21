@@ -6,6 +6,8 @@ import { compareText } from "@/lib/format";
  * members in party order. Free of React so the arithmetic can be unit-tested and shared by both chambers.
  */
 
+// Geometry: where each seat sits, knowing nothing about who fills it.
+
 /** Radius of the outermost arc, in user units. Every other dimension is derived from this. */
 const OUTER_RADIUS: number = 470;
 
@@ -235,6 +237,8 @@ export function computeSeatingGeometry(seatCount: number, rowOverride?: number):
     positions,
   };
 }
+
+// Members: who fills each seat, and in what order.
 
 /** One drawn seat: the member who holds it, where it sits, and a stable key for React. */
 export type ChamberSeat = {

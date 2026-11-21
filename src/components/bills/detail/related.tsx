@@ -12,7 +12,7 @@ import {
   type RelatedBillRelationship,
 } from "@/lib/congress/bills/model";
 import { formatOrdinal } from "@/lib/format";
-import { billHref } from "@/lib/routes";
+import { billHref } from "@/lib/routing/routes";
 
 /** How many related measures show before a disclosure. Lower than the cosponsor limit, since these rows are taller. */
 const RELATED_BILL_PREVIEW_LIMIT: number = 9;

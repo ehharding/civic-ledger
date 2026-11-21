@@ -43,7 +43,7 @@ export type RecordKind = "bill" | "member" | "committee";
 /**
  * Each record page's path shape, as regex source: the one spelling {@link RECORD_URL} and {@link RECORD_HREF} are both
  * built from, so a spec's URL assertion and the warmup's link match cannot drift apart. Mirrors the builders in
- * `src/lib/routes.ts`.
+ * `src/lib/routing/routes.ts`.
  */
 const RECORD_PATHS: Readonly<Record<RecordKind, string>> = {
   bill: String.raw`/bills/\d+/[a-z]+/\d+`,

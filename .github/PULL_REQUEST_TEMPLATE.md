@@ -6,7 +6,7 @@
 
 <!-- The long form of each item is in CONTRIBUTING.md; this list mirrors it. -->
 
-- [ ] `pnpm check` passes locally (typecheck, lint, and unit tests at 100% coverage)
+- [ ] `pnpm check` passes locally (typecheck, lint, and unit tests at 100% coverage; the pre-push hook runs it)
 - [ ] `pnpm build` succeeds locally
 - [ ] `pnpm test:e2e` passes, if this touches navigation, forms, layout, a color or design token, or a control that
       inherits browser styling

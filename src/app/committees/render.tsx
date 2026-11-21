@@ -9,7 +9,7 @@ import { type CommitteeDirectoryResult, getCommitteeDirectory } from "@/lib/cong
 import type { CommitteeDirectoryQuery } from "@/lib/congress/committees/filter";
 import { refuseDegradedRender } from "@/lib/congress/live-render";
 import { pageMetadata } from "@/lib/metadata";
-import { type RouteSearchParams, resolveCommitteeDirectoryQuery } from "@/lib/search-params";
+import { type RouteSearchParams, resolveCommitteeDirectoryQuery } from "@/lib/routing/search-params";
 
 /** The metadata `/committees` and its `/query/committees` twin share. Both canonicalize to `/committees`. */
 export const COMMITTEES_METADATA: Metadata = pageMetadata({
@@ -32,7 +32,7 @@ export const COMMITTEES_METADATA: Metadata = pageMetadata({
  * @returns The directory page, narrowed to whatever the URL asked for, with all further filtering done in the browser.
  * @see getCommitteeDirectory
  * @see resolveCommitteeDirectoryQuery
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export async function renderCommitteesRoute(
   searchParams: Promise<RouteSearchParams>,

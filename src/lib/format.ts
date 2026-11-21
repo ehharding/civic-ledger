@@ -1,3 +1,5 @@
+// Ordering: one collator and one date order for the whole app.
+
 /**
  * The collator every alphabetical ordering in this app runs through.
  *
@@ -41,6 +43,8 @@ export function compareIsoDatesDesc(a: string, b: string): number {
   if (a === b) return 0;
   return a < b ? 1 : -1;
 }
+
+// Wording.
 
 /**
  * Chooses the singular or plural form of a noun for a count.
@@ -125,29 +129,7 @@ export function toTitleCase(value: string): string {
     .join(" ");
 }
 
-/**
- * Formats a positive integer with its English ordinal suffix, including the teens exception (111th, not "111st").
- *
- * @param value - The number to format; normalized to its absolute whole part.
- * @returns The number with its ordinal suffix, e.g., `formatOrdinal(119)` → `"119th"`.
- */
-export function formatOrdinal(value: number): string {
-  const whole: number = Math.abs(Math.trunc(value));
-  const lastTwoDigits: number = whole % 100;
-
-  if (lastTwoDigits >= 11 && lastTwoDigits <= 13) return `${whole}th`;
-
-  switch (whole % 10) {
-    case 1:
-      return `${whole}st`;
-    case 2:
-      return `${whole}nd`;
-    case 3:
-      return `${whole}rd`;
-    default:
-      return `${whole}th`;
-  }
-}
+// Dates.
 
 /**
  * The date formatter every displayed date runs through, built once since construction is the expensive part.
@@ -179,6 +161,8 @@ export function formatDate(value: string): string {
   return dateFormatter.format(date);
 }
 
+// Numbers.
+
 /** The number formatter every count runs through, built once (`toLocaleString` builds one per call). */
 const countFormatter: Intl.NumberFormat = new Intl.NumberFormat("en-US");
 
@@ -190,6 +174,30 @@ const countFormatter: Intl.NumberFormat = new Intl.NumberFormat("en-US");
  */
 export function formatCount(value: number): string {
   return countFormatter.format(value);
+}
+
+/**
+ * Formats a positive integer with its English ordinal suffix, including the teens exception (111th, not "111st").
+ *
+ * @param value - The number to format; normalized to its absolute whole part.
+ * @returns The number with its ordinal suffix, e.g., `formatOrdinal(119)` → `"119th"`.
+ */
+export function formatOrdinal(value: number): string {
+  const whole: number = Math.abs(Math.trunc(value));
+  const lastTwoDigits: number = whole % 100;
+
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 13) return `${whole}th`;
+
+  switch (whole % 10) {
+    case 1:
+      return `${whole}st`;
+    case 2:
+      return `${whole}nd`;
+    case 3:
+      return `${whole}rd`;
+    default:
+      return `${whole}th`;
+  }
 }
 
 /**

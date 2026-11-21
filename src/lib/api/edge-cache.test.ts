@@ -6,8 +6,8 @@
  */
 import { describe, expect, it } from "vitest";
 
+import { EDGE_CACHE_CONTROL, EDGE_STALE_SECONDS } from "@/lib/api/edge-cache";
 import { REVALIDATE_SECONDS } from "@/lib/congress/upstream/http";
-import { EDGE_CACHE_CONTROL, EDGE_STALE_SECONDS } from "@/lib/edge-cache";
 
 describe("EDGE_CACHE_CONTROL", (): void => {
   it("caches at the CDN for the shared five-minute window, and never in the reader's browser", (): void => {

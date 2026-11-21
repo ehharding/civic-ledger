@@ -6,7 +6,7 @@ import { EmptySectionNote } from "@/components/ui/empty-section-note";
 import { RecordLink } from "@/components/ui/record-link";
 import { describeBillCollection } from "@/lib/congress/bills/model";
 import type { BillCommittee, BillCommitteeActivity, BillSubcommittee } from "@/lib/congress/committees/model";
-import { committeeHref } from "@/lib/routes";
+import { committeeHref } from "@/lib/routing/routes";
 
 /**
  * What a committee did with the bill, as one line.

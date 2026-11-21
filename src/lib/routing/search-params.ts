@@ -42,7 +42,7 @@ export type RouteSearchParams = Record<string, string | string[] | undefined>;
  * makes a route render on every request, so the static half of each query-aware route never touches them and renders
  * the default view from this instead; its `/query` twin passes the real ones through.
  *
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export const NO_SEARCH_PARAMS: Promise<RouteSearchParams> = Promise.resolve({});
 

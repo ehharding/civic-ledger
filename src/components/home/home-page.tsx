@@ -19,7 +19,7 @@ import {
 import { getCurrentCongress } from "@/lib/congress/current-congress";
 import { type CongressComposition, compositionForSeating } from "@/lib/congress/members/model";
 import { formatOrdinal } from "@/lib/format";
-import { billHref } from "@/lib/routes";
+import { billHref } from "@/lib/routing/routes";
 
 /** Props for {@link HomePage}. */
 type HomePageProps = {

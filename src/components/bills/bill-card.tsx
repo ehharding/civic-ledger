@@ -6,7 +6,7 @@ import { BillJourney } from "@/components/bills/bill-journey";
 import { RecordLink } from "@/components/ui/record-link";
 import { billStageLabels, type LegislativeBill } from "@/lib/congress/bills/model";
 import { formatDate } from "@/lib/format";
-import { billHref } from "@/lib/routes";
+import { billHref } from "@/lib/routing/routes";
 
 /** Props for {@link BillCard}. */
 type BillCardProps = {

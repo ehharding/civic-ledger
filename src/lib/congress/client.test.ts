@@ -5,7 +5,7 @@
  */
 import { describe, expect, it, vi } from "vitest";
 
-import type { BillSearchResponse } from "@/lib/api-contract";
+import type { BillSearchResponse } from "@/lib/api/contract";
 import type {
   BillSubResource,
   BillSummary,

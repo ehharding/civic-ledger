@@ -14,7 +14,7 @@ import { getCurrentCongress } from "@/lib/congress/current-congress";
 import { refuseDegradedRender } from "@/lib/congress/live-render";
 import { formatOrdinal } from "@/lib/format";
 import { notFoundMetadata, pageMetadata } from "@/lib/metadata";
-import { type RouteSearchParams, resolveBillDirectoryQuery } from "@/lib/search-params";
+import { type RouteSearchParams, resolveBillDirectoryQuery } from "@/lib/routing/search-params";
 
 /** The dynamic segment `/bills/[congress]` and its `/query/bills/[congress]` twin share. */
 export type CongressBillsRouteParams = {
@@ -65,7 +65,7 @@ export async function congressBillsMetadata(params: CongressBillsParams): Promis
  * @returns The directory page for that Congress.
  * @see parseCongressParam
  * @see resolveBillDirectoryQuery
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export async function renderCongressBillsRoute(
   params: CongressBillsParams,

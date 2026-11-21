@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { JSX } from "react";
 
 import { BILLS_METADATA, renderBillsRoute } from "@/app/bills/render";
-import { NO_SEARCH_PARAMS } from "@/lib/search-params";
+import { NO_SEARCH_PARAMS } from "@/lib/routing/search-params";
 
 /**
  * The route segment's data-cache window, declared as on `/members` and `/committees` so all three directories state the
@@ -10,7 +10,7 @@ import { NO_SEARCH_PARAMS } from "@/lib/search-params";
  * window — one render serves every visitor. A URL carrying `?q=` or `?stage=` is rewritten to `/query/bills` instead,
  * which renders on demand.
  *
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export const revalidate: number = 300;
 

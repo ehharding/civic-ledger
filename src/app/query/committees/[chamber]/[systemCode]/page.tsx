@@ -6,7 +6,7 @@ import {
   committeeMetadata,
   renderCommitteeRoute,
 } from "@/app/committees/[chamber]/[systemCode]/render";
-import type { RouteSearchParams } from "@/lib/search-params";
+import type { RouteSearchParams } from "@/lib/routing/search-params";
 
 /** Params for the query-carrying twin of `/committees/[chamber]/[systemCode]`. */
 type QueryCommitteePageProps = {
@@ -30,7 +30,7 @@ export function generateMetadata({ params }: QueryCommitteePageProps): Promise<M
  *
  * @param props - {@link QueryCommitteePageProps}.
  * @returns The committee page, showing the records the URL asked for.
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export default function QueryCommitteePage({ params, searchParams }: QueryCommitteePageProps): Promise<JSX.Element> {
   return renderCommitteeRoute(params, searchParams);

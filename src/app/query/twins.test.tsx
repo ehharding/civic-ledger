@@ -8,30 +8,19 @@
  *
  * Lives inside `src/app/query` so the static demo build, which deletes that directory, drops these tests too.
  *
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 import { render, screen } from "@testing-library/react";
 import type { Metadata } from "next";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-// The bill directories render the Congress switcher, a client component that navigates and so needs a router. Only
-// `useRouter` is replaced, exactly as in the bill routes' own tests.
-vi.mock("next/navigation", async (importOriginal): Promise<typeof import("next/navigation")> => {
-  const actual: typeof import("next/navigation") = await importOriginal();
-  const noop: () => void = (): void => {};
-  return {
-    ...actual,
-    useRouter: (): ReturnType<typeof actual.useRouter> => ({
-      push: noop,
-      replace: noop,
-      prefetch: noop,
-      back: noop,
-      forward: noop,
-      refresh: noop,
-      bfcacheId: "test-bfcache-id",
-    }),
-  };
-});
+// The bill directories render the Congress switcher, a client component that navigates and so needs a router. See
+// `@/test/next-router`.
+vi.mock(
+  "next/navigation",
+  async (importOriginal): Promise<typeof import("next/navigation")> =>
+    (await import("@/test/next-router")).withStubRouter(importOriginal),
+);
 
 import CongressBillsLoading from "@/app/bills/[congress]/loading";
 import { generateMetadata as generateCongressBillsMetadata } from "@/app/bills/[congress]/page";

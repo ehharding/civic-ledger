@@ -12,6 +12,15 @@
       "!!**/test-results"
     ]
   },
+  // Git integration, which `biome check --staged` in .githooks/pre-commit needs. `useIgnoreFile` also skips everything
+  // .gitignore does; the `!!` entries above stay so a checkout without .git (a tarball, a Docker context) skips the
+  // same directories.
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+    "defaultBranch": "main"
+  },
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 2,
@@ -24,7 +33,7 @@
   //
   // Biome has no flag that fails on `info` diagnostics, and a group can't take a blanket severity alongside per-rule
   // entries, so every recommended rule that defaults to `info` is listed in its group as an error. Biome adds such
-  // rules in minor releases: after a bump, list any new ones (`biome explain <rule>` shows "Default severity: info").
+  // rules in minor releases; `pnpm check:biome-rules` (run in CI) fails until each new one is listed here.
   "linter": {
     "enabled": true,
     "rules": {
@@ -223,7 +232,7 @@
                     "group": [
                       "**",
                       "!@/lib/format",
-                      "!@/lib/api-contract",
+                      "!@/lib/api/contract",
                       "!@/lib/congress/*/model",
                       "!@/lib/congress/*/filter",
                       "!@/lib/congress/directory-filter",

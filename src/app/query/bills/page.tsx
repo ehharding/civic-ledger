@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { JSX } from "react";
 
 import { BILLS_METADATA, renderBillsRoute } from "@/app/bills/render";
-import type { RouteSearchParams } from "@/lib/search-params";
+import type { RouteSearchParams } from "@/lib/routing/search-params";
 
 /** The same metadata as `/bills`, canonical path included. */
 export const metadata: Metadata = BILLS_METADATA;
@@ -18,7 +18,7 @@ type QueryBillsPageProps = {
  *
  * @param props - {@link QueryBillsPageProps}.
  * @returns The directory page, narrowed to whatever the URL asked for.
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export default function QueryBillsPage({ searchParams }: QueryBillsPageProps): Promise<JSX.Element> {
   return renderBillsRoute(searchParams);

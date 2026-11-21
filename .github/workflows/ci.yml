@@ -17,6 +17,9 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    # GitHub's default is six hours. Each limit here is a few times the job's normal run, so a hung step — a stuck
+    # install, a build waiting on the network — fails in minutes instead of holding a runner for hours.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -40,6 +43,7 @@ jobs:
   # (and any prefix bug in the header form, sitemap, or robots.txt) before `main` does.
   static-export:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -50,6 +54,7 @@ jobs:
 
   browser:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     needs: quality
     steps:
       - uses: actions/checkout@v7

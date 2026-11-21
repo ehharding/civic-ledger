@@ -1,7 +1,7 @@
 /**
- * Covers api-query.ts's parsing rules. These are the app's own untrusted-input boundary — everything here arrives from
- * the URL bar — so the cases that matter are the malformed ones, and the contract that every one of them resolves to a
- * usable value rather than an error the UI has no way to explain.
+ * Covers `api/query.ts`'s parsing rules. These are the app's own untrusted-input boundary — everything here arrives
+ * from the URL bar — so the cases that matter are the malformed ones, and the contract that every one of them resolves
+ * to a usable value rather than an error the UI has no way to explain.
  */
 import { describe, expect, it } from "vitest";
 
@@ -11,7 +11,7 @@ import {
   parseCongressQueryParam,
   parseOffsetParam,
   parseQueryParam,
-} from "@/lib/api-query";
+} from "@/lib/api/query";
 import { EARLIEST_COVERED_CONGRESS } from "@/lib/congress/congress-history";
 
 describe("parseOffsetParam", (): void => {

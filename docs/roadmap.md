@@ -22,9 +22,9 @@ grows: congressional records are not stored there and are not mirrored.
 ## 3. A Fifth Learning Module
 
 Four modules are built — the bill lifecycle, what a committee does, how Congress votes, and how an amendment changes a
-bill — sharing one registry (`src/lib/lessons.ts`) and one route (`/learn/[slug]`), so a fifth is an edit to that file
-rather than a new page. The standing condition on any module is that it cites its sources and prints what it leaves out.
-See [Editorial Content Cites Its Sources](data-policy.md#editorial-content-cites-its-sources) for the rule and its
+bill — sharing one registry (`src/lib/learn/lessons.ts`) and one route (`/learn/[slug]`), so a fifth is an edit to that
+file rather than a new page. The standing condition on any module is that it cites its sources and prints what it leaves
+out. See [Editorial Content Cites Its Sources](data-policy.md#editorial-content-cites-its-sources) for the rule and its
 enforcement point.
 
 **What a further module may need, and none of the four do: a retrieval date.** Every citation today is a stable

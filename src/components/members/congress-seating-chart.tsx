@@ -36,7 +36,9 @@ import {
 } from "@/lib/congress/members/model";
 import { buildChamberSeating, type ChamberSeat, type ChamberSeating } from "@/lib/congress/members/seating";
 import { formatOrdinal } from "@/lib/format";
-import { memberHref } from "@/lib/routes";
+import { memberHref } from "@/lib/routing/routes";
+
+// Keyboard navigation and element ids.
 
 /** How far PageUp/PageDown jump along the arc, in seats. */
 const PAGE_STEP: number = 10;
@@ -101,6 +103,8 @@ function seatIndexFromEvent(target: EventTarget | null): number | null {
   return Number.isInteger(index) ? index : null;
   /* v8 ignore stop */
 }
+
+// One seat, and the detail panel for the seat in focus.
 
 /** Props for {@link Seat}. */
 type SeatProps = {
@@ -210,6 +214,8 @@ function SeatDetail({ chamber, member }: SeatDetailProps): JSX.Element {
     </>
   );
 }
+
+// The chart.
 
 /** Props for {@link CongressSeatingChart}. */
 type CongressSeatingChartProps = {

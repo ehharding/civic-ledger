@@ -14,7 +14,7 @@ import {
 } from "@/lib/congress/bills/model";
 import { normalizePartyCode, type PartyGroup, partyTintClass } from "@/lib/congress/members/model";
 import { formatDate } from "@/lib/format";
-import { memberHref } from "@/lib/routes";
+import { memberHref } from "@/lib/routing/routes";
 
 /**
  * How many cosponsors show before the rest move behind a disclosure — enough to see who signed on without burying the

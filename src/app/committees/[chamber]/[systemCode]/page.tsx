@@ -10,7 +10,7 @@ import {
 } from "@/app/committees/[chamber]/[systemCode]/render";
 import type { CommitteeProfile, Subcommittee } from "@/lib/congress/committees/model";
 import { previewCommitteeProfiles } from "@/lib/congress/upstream/fixtures";
-import { NO_SEARCH_PARAMS } from "@/lib/search-params";
+import { NO_SEARCH_PARAMS } from "@/lib/routing/search-params";
 
 /** Params for the individual committee route (`/committees/[chamber]/[systemCode]`). */
 type CommitteePageProps = {
@@ -53,7 +53,7 @@ export function generateMetadata({ params }: CommitteePageProps): Promise<Metada
  *
  * @param props - {@link CommitteePageProps}.
  * @returns The committee page.
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  * @see renderCommitteeRoute
  */
 export default function CommitteePage({ params }: CommitteePageProps): Promise<JSX.Element> {

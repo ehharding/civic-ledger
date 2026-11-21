@@ -485,7 +485,7 @@ export function mapCongressMember(member: CongressApiMember): SeatedMember | nul
  * @param depiction - The validated `depiction` object, if the record carried one.
  * @returns The portrait, or `undefined` without an image URL. A portrait with no credit is kept.
  */
-export function mapMemberDepiction(depiction: CongressApiDepiction | undefined): MemberDepiction | undefined {
+function mapMemberDepiction(depiction: CongressApiDepiction | undefined): MemberDepiction | undefined {
   const imageUrl: string = (depiction?.imageUrl ?? "").trim();
   if (imageUrl.length === 0) return undefined;
 

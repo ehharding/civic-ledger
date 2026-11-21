@@ -5,7 +5,14 @@
 import { describe, expect, it } from "vitest";
 
 import { billStageLabels, billStages } from "@/lib/congress/bills/model";
-import { findLesson, type Lesson, type LessonSource, type LessonStep, lessonNumber, lessons } from "@/lib/lessons";
+import {
+  findLesson,
+  type Lesson,
+  type LessonSource,
+  type LessonStep,
+  lessonNumber,
+  lessons,
+} from "@/lib/learn/lessons";
 
 /**
  * The publishers a citation may come from.

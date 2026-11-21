@@ -6,7 +6,7 @@ import {
   congressBillsMetadata,
   renderCongressBillsRoute,
 } from "@/app/bills/[congress]/render";
-import type { RouteSearchParams } from "@/lib/search-params";
+import type { RouteSearchParams } from "@/lib/routing/search-params";
 
 /** Params for the query-carrying twin of `/bills/[congress]`. */
 type QueryCongressBillsPageProps = {
@@ -30,7 +30,7 @@ export function generateMetadata({ params }: QueryCongressBillsPageProps): Promi
  *
  * @param props - {@link QueryCongressBillsPageProps}.
  * @returns The directory page for that Congress, narrowed to whatever the URL asked for.
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export default function QueryCongressBillsPage({
   params,

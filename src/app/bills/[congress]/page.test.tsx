@@ -10,26 +10,13 @@ import { render, screen } from "@testing-library/react";
 import type { Metadata } from "next";
 import { describe, expect, it, vi } from "vitest";
 
-// The switcher this route renders navigates on change, so it needs a router; `notFound` must stay real, since the
-// out-of-range cases below depend on it throwing exactly what Next throws.
-vi.mock("next/navigation", async (importOriginal): Promise<typeof import("next/navigation")> => {
-  const actual: typeof import("next/navigation") = await importOriginal();
-  const noop: () => void = (): void => {};
-  return {
-    ...actual,
-    useRouter: (): ReturnType<typeof actual.useRouter> => ({
-      push: noop,
-      replace: noop,
-      prefetch: noop,
-      back: noop,
-      forward: noop,
-      refresh: noop,
-      // Next reads this only as a React `key` to drop segment state across fresh navigations. Nothing here navigates,
-      // so a constant is the honest stand-in: it says "same segment throughout", which is what actually happens.
-      bfcacheId: "test-bfcache-id",
-    }),
-  };
-});
+// The switcher this route renders navigates on change, so it needs a router; `notFound` stays real, since the
+// out-of-range cases below depend on it throwing exactly what Next throws. See `@/test/next-router`.
+vi.mock(
+  "next/navigation",
+  async (importOriginal): Promise<typeof import("next/navigation")> =>
+    (await import("@/test/next-router")).withStubRouter(importOriginal),
+);
 
 import CongressBillsPage, { generateMetadata, generateStaticParams } from "@/app/bills/[congress]/page";
 import { renderCongressBillsRoute } from "@/app/bills/[congress]/render";
@@ -37,7 +24,7 @@ import type { LegislativeBill } from "@/lib/congress/bills/model";
 import { EARLIEST_COVERED_CONGRESS } from "@/lib/congress/congress-history";
 import { getCurrentCongress } from "@/lib/congress/current-congress";
 import { previewBills } from "@/lib/congress/upstream/fixtures";
-import type { RouteSearchParams } from "@/lib/search-params";
+import type { RouteSearchParams } from "@/lib/routing/search-params";
 import { expectNotFound } from "@/test/next-not-found";
 
 /** Renders the route for one Congress in its default view — the static half, which never reads a query. */

@@ -36,6 +36,11 @@ afterEach((): void => {
   vi.useRealTimers();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+
+  // jsdom's URL lives as long as the file's environment, and `useDirectoryUrlSync` writes a narrowed view into it with
+  // `history.replaceState`. Without this, a `?q=water` one test leaves behind is the URL the next directory adopts on
+  // mount. (`window` is absent in suites that opt into `// @vitest-environment node`.)
+  if (typeof window !== "undefined") window.history.replaceState(null, "", "/");
 });
 
 /**

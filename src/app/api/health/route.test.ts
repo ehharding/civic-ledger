@@ -9,7 +9,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { GET } from "@/app/api/health/route";
-import type { HealthResponse } from "@/lib/api-contract";
+import type { HealthResponse } from "@/lib/api/contract";
 import { type RouteReply, readRouteReply } from "@/test/api-route";
 
 /** Calls the handler the way a platform probe would. */

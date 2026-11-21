@@ -44,22 +44,24 @@ consistency one: the adapter gives the whole UI one stable type, one caching pol
 
 ## Boundaries
 
-| Layer                      | Responsibility                                        | Rule                                                              |
-| -------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------- |
-| `src/app`                  | Routes, metadata, route handlers                      | Never expose the government API key.                              |
-| `src/components`           | Presentation and small user interactions              | Preserve visible preview/live provenance.                         |
-| `src/db`                   | User-owned data and future normalized snapshots       | Do not claim it is the source of truth for congressional records. |
-| `src/hooks`                | Client-side behavior extracted from views             | Depend only on isomorphic modules, never on the server adapter.   |
-| `src/lib/api-contract.ts`  | The response bodies this app's own routes return      | One declaration per body; the handler and the caller share it.    |
-| `src/lib/api-query.ts`     | Validation of this app's own query params             | Parse, don't trust; every input resolves to a usable value.       |
-| `src/lib/routes.ts`        | In-app route construction                             | One definition per route shape; never build a route inline.       |
-| `src/lib/format.ts`        | Shared display and comparison rules                   | One collator and one date order for the whole app.                |
-| `src/lib/glossary.ts`      | Curated editorial vocabulary, and finding it in prose | Cover every term the lessons lean on; annotate, never rewrite.    |
-| `src/lib/lessons.ts`       | Curated editorial learning content                    | Cite primary sources; state what each lesson leaves out.          |
-| `src/lib/metadata.ts`      | How a page names itself to crawlers and shares        | One call per page; compose share tags, never assume inheritance.  |
-| `src/lib/observability`    | What a report or log may carry off this machine       | Never the API key; never the reader's query string; one boundary. |
-| `src/lib/search-params.ts` | Resolving each directory's deep link                  | Server-only; a stale link degrades to the default view.           |
-| `src/lib/congress`         | Fetch, normalize, cache, and classify API data        | Treat upstream fields as untrusted and maintain one stable model. |
+| Layer                              | Responsibility                                        | Rule                                                              |
+| ---------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------- |
+| `src/app`                          | Routes, metadata, route handlers                      | Never expose the government API key.                              |
+| `src/components`                   | Presentation and small user interactions              | Preserve visible preview/live provenance.                         |
+| `src/db`                           | User-owned data and future normalized snapshots       | Do not claim it is the source of truth for congressional records. |
+| `src/hooks`                        | Client-side behavior extracted from views             | Depend only on isomorphic modules, never on the server adapter.   |
+| `src/lib/api/contract.ts`          | The response bodies this app's own routes return      | One declaration per body; the handler and the caller share it.    |
+| `src/lib/api/query.ts`             | Validation of this app's own query params             | Parse, don't trust; every input resolves to a usable value.       |
+| `src/lib/api/edge-cache.ts`        | How long the CDN may hold this app's own responses    | One header per response shape; never cache a degraded answer.     |
+| `src/lib/routing/routes.ts`        | In-app route construction                             | One definition per route shape; never build a route inline.       |
+| `src/lib/routing/search-params.ts` | Resolving each directory's deep link                  | Server-only; a stale link degrades to the default view.           |
+| `src/lib/routing/query-routes.ts`  | Rewriting a deep link to its on-demand `/query` twin  | One table of twins; the route itself stays static.                |
+| `src/lib/learn/glossary.ts`        | Curated editorial vocabulary, and finding it in prose | Cover every term the lessons lean on; annotate, never rewrite.    |
+| `src/lib/learn/lessons.ts`         | Curated editorial learning content                    | Cite primary sources; state what each lesson leaves out.          |
+| `src/lib/format.ts`                | Shared display and comparison rules                   | One collator and one date order for the whole app.                |
+| `src/lib/metadata.ts`              | How a page names itself to crawlers and shares        | One call per page; compose share tags, never assume inheritance.  |
+| `src/lib/observability`            | What a report or log may carry off this machine       | Never the API key; never the reader's query string; one boundary. |
+| `src/lib/congress`                 | Fetch, normalize, cache, and classify API data        | Treat upstream fields as untrusted and maintain one stable model. |
 
 ### Inside `src/components`
 
@@ -325,7 +327,7 @@ loading state, no failure mode when a route handler is unreachable, and nothing 
 
 That is why the narrowing rules live in pure, isomorphic modules (`members/filter.ts`, `committees/filter.ts`,
 `bills/search.ts`) that import nothing server-side: a client component must be able to import them without dragging the
-adapter — and the API key it reads — into the browser bundle. It is also why `src/lib/api-query.ts` keeps a separate
+adapter — and the API key it reads — into the browser bundle. It is also why `src/lib/api/query.ts` keeps a separate
 `MAX_QUERY_LENGTH` from the directories' own caps: it is zod-backed and server-oriented, and importing it from an
 isomorphic module would pull schema validation into the browser behind it. The dependency runs one way on purpose.
 
@@ -342,14 +344,14 @@ Each directory's URL spelling lives beside its rules rather than in its route �
 and the browser both write to, and a param name typed twice is a link that looks right and restores nothing. Each also
 has one parser that _both_ sides go through, so a route and a browser can never disagree about what a given link means.
 
-**The server half** is `src/lib/search-params.ts`: it reads the request and resolves a starting view, so a shared link
-renders already narrowed on its first paint rather than flashing the full list. It also resolves the one deep link that
-is _not_ a directory's — an individual committee's record view (`?records=`/`?page=`). That selects among the
-collections hanging off a single record rather than narrowing a list of them, but it is the same kind of thing for the
-reason that mattered about the others: a committee page showing the third page of its reports is a place, so it needs an
-address that brings someone back to it. Its controls are plain links rather than `useDirectoryUrlSync`, because they
-navigate — the records behind each live on a different Congress.gov endpoint and are fetched on the server, so there is
-no client-side state for a URL to mirror.
+**The server half** is `src/lib/routing/search-params.ts`: it reads the request and resolves a starting view, so a
+shared link renders already narrowed on its first paint rather than flashing the full list. It also resolves the one
+deep link that is _not_ a directory's — an individual committee's record view (`?records=`/`?page=`). That selects among
+the collections hanging off a single record rather than narrowing a list of them, but it is the same kind of thing for
+the reason that mattered about the others: a committee page showing the third page of its reports is a place, so it
+needs an address that brings someone back to it. Its controls are plain links rather than `useDirectoryUrlSync`, because
+they navigate — the records behind each live on a different Congress.gov endpoint and are fetched on the server, so
+there is no client-side state for a URL to mirror.
 
 **The browser half** is `useDirectoryUrlSync`, which reconciles in _both_ directions — writing the URL as the reader
 narrows, and following it when something else moves it, such as a soft navigation from the header's own nav link or a
@@ -386,9 +388,9 @@ directory, and a committee's record view, is two routes sharing one renderer (`r
 route itself never reads its query and is prerendered on the five-minute window, so a visit with no view in its URL —
 nearly all of them, crawlers included — costs no render at all. A URL that does carry one of the route's params is
 rewritten (not redirected, so the address bar keeps it) to the route's twin under `src/app/query/`, which reads it and
-renders on demand. The rewrites are generated from one table, `src/lib/query-routes.ts`, whose keys a test holds to each
-parser's `*_PARAMS` constant; a param added to a parser and forgotten there would otherwise quietly serve its links the
-unfiltered static page. See docs/deployment.md, "Keeping Server Work Bounded".
+renders on demand. The rewrites are generated from one table, `src/lib/routing/query-routes.ts`, whose keys a test holds
+to each parser's `*_PARAMS` constant; a param added to a parser and forgotten there would otherwise quietly serve its
+links the unfiltered static page. See docs/deployment.md, "Keeping Server Work Bounded".
 
 **Two windows, six literals, one test.** The windows are `REVALIDATE_SECONDS` (five minutes) and
 `CONCLUDED_CONGRESS_REVALIDATE_SECONDS` (one day, for a Congress that has ended) in `congress/upstream/http.ts`. The
@@ -506,8 +508,8 @@ history, notification delivery, or more than a few API-facing features.
   empty or whitespace-only value as absent rather than sending a blank key upstream.
 - Every dynamic path segment is validated against a closed format before it reaches an outbound Congress.gov URL
   (`normalizeBillRouteParams`, `normalizeBioguideId`), and this app's own query params are parsed rather than coerced
-  (`src/lib/api-query.ts`, `src/lib/search-params.ts`). None of the directories' query params is ever interpolated into
-  an upstream request; they only ever select among values already in hand.
+  (`src/lib/api/query.ts`, `src/lib/routing/search-params.ts`). None of the directories' query params is ever
+  interpolated into an upstream request; they only ever select among values already in hand.
 - **The key is scrubbed on the way out, not only kept off the page.** It travels in the Congress.gov request URL, so
   any telemetry that records a URL records the credential. `src/lib/observability/redact.ts` cuts the query string off
   every URL bound for Sentry, strips `api_key=…` from free text such as an exception message, and strips the key's

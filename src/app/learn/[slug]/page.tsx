@@ -4,9 +4,9 @@ import type { JSX } from "react";
 
 import { SiteShell } from "@/components/layout/site-shell";
 import { LessonArticle } from "@/components/learn/lesson-article";
-import { findLesson, type Lesson, lessons } from "@/lib/lessons";
+import { findLesson, type Lesson, lessons } from "@/lib/learn/lessons";
 import { notFoundMetadata, pageMetadata } from "@/lib/metadata";
-import { lessonHref } from "@/lib/routes";
+import { lessonHref } from "@/lib/routing/routes";
 
 /**
  * The route params, as Next hands them to a dynamic segment. A plain string rather than the registry's `LessonSlug` on
@@ -21,7 +21,7 @@ type LessonPageProps = {
 };
 
 /**
- * One static page per lesson in `src/lib/lessons.ts`; any other slug is a 404.
+ * One static page per lesson in `src/lib/learn/lessons.ts`; any other slug is a 404.
  *
  * @returns One param object per lesson.
  */

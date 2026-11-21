@@ -1,6 +1,6 @@
 /**
  * Reads a route handler's response the way the API route suites assert on it: its status and its parsed body, typed as
- * the body `src/lib/api-contract.ts` declares for that route. Shared by the `/api/*` handler suites.
+ * the body `src/lib/api/contract.ts` declares for that route. Shared by the `/api/*` handler suites.
  */
 
 /** A route handler's response, reduced to the two things its suite asserts on. */

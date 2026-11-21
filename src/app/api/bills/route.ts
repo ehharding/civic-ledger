@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 
-import { BILL_API_PARAMS, type BillPageResponse } from "@/lib/api-contract";
-import { parseCongressQueryParam, parseOffsetParam } from "@/lib/api-query";
+import { BILL_API_PARAMS, type BillPageResponse } from "@/lib/api/contract";
+import { EDGE_CACHE_CONTROL, NO_STORE_CACHE_CONTROL } from "@/lib/api/edge-cache";
+import { parseCongressQueryParam, parseOffsetParam } from "@/lib/api/query";
 import type { LegislativeBill } from "@/lib/congress/bills/model";
 import { getMoreBills } from "@/lib/congress/client";
-import { EDGE_CACHE_CONTROL, NO_STORE_CACHE_CONTROL } from "@/lib/edge-cache";
 
 // Reads the request URL, which a static export can't. The GitHub Pages static-demo workflow (STATIC_EXPORT=true)
 // deletes this route before building; that build has no CONGRESS_API_KEY, so getMoreBills() would no-op anyway.

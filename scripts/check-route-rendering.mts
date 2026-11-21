@@ -5,7 +5,7 @@
  *
  * Run after `next build`. A route in `app-path-routes-manifest.json` but in neither `routes` nor `dynamicRoutes` of
  * `prerender-manifest.json` renders on demand. The prefixes are literal because bare Node can't resolve `@/` imports;
- * `/query` mirrors `QUERY_ROUTE_PREFIX` in `src/lib/query-routes.ts`.
+ * `/query` mirrors `QUERY_ROUTE_PREFIX` in `src/lib/routing/query-routes.ts`.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";

@@ -13,7 +13,7 @@ import { describe, expect, it, vi } from "vitest";
 import MemberPage, { generateMetadata, generateStaticParams } from "@/app/members/[bioguideId]/page";
 import { chamberLabels, formatMemberName, formatMemberTitle, type MemberProfile } from "@/lib/congress/members/model";
 import { previewMemberProfiles } from "@/lib/congress/upstream/fixtures";
-import { memberHref } from "@/lib/routes";
+import { memberHref } from "@/lib/routing/routes";
 import { stubLiveApi } from "@/test/congress-api";
 import { expectNotFound } from "@/test/next-not-found";
 

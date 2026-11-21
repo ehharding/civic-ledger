@@ -3,7 +3,7 @@ import type { Route } from "next";
 import type { BillIdentity } from "@/lib/congress/bills/model";
 import type { CommitteeChamber } from "@/lib/congress/committees/model";
 import { type CommitteeRecordsQuery, committeeRecordsQueryString } from "@/lib/congress/committees/records";
-import type { LessonSlug } from "@/lib/lessons";
+import type { LessonSlug } from "@/lib/learn/lessons";
 
 /**
  * Every in-app route this app builds — "one definition per route shape; never build a route inline"

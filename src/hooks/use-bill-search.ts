@@ -2,7 +2,7 @@
 
 import { type RefObject, useEffect, useRef, useState } from "react";
 
-import { type BillSearchResponse, billSearchRequestUrl, readApiResponse } from "@/lib/api-contract";
+import { type BillSearchResponse, billSearchRequestUrl, readApiResponse } from "@/lib/api/contract";
 import type { LegislativeBill } from "@/lib/congress/bills/model";
 import { matchesQuery } from "@/lib/congress/bills/search";
 

@@ -14,6 +14,8 @@ import { formatCount } from "@/lib/format";
  * recent".
  */
 
+// Record kinds, and how each is worded.
+
 /**
  * The three record collections a committee accumulates — a URL param (`?records=reports`), a tab, and the discriminant
  * of {@link CommitteeRecords}. In page order: nearly every committee has referrals, most have reports, and only Senate
@@ -76,6 +78,8 @@ export function committeeReportedCount(profile: CommitteeProfile, kind: Committe
 
   return profile.nominationCount;
 }
+
+// Record shapes.
 
 /**
  * One bill's relationship to this committee: what the committee did with it and when, which no other endpoint carries.
@@ -180,6 +184,8 @@ export type CommitteeRecordsResult = {
   unavailable: boolean;
 };
 
+// Paging.
+
 /**
  * How many records one page of a committee's collection holds — also the number of title lookups a bills page issues,
  * so it's a request budget too.
@@ -260,6 +266,8 @@ export function clampCommitteeRecordsPage(page: number, total: number | undefine
 export function committeeRecordsOffset(page: number): number {
   return (Math.max(1, page) - 1) * COMMITTEE_RECORDS_PAGE_SIZE;
 }
+
+// The shareable URL.
 
 /**
  * The query-param names a committee page reads and writes, named once so parsing and link-building agree. `records`
@@ -342,6 +350,8 @@ export function committeeRecordsQueryString(query: CommitteeRecordsQuery): strin
 
   return toQueryString(params);
 }
+
+// The page description.
 
 /** Where one page of a committee's records sits in its collection, as {@link describeCommitteeRecordsPage} reads it. */
 type CommitteeRecordsPageSlice = {

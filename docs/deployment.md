@@ -75,7 +75,7 @@ What keeps it bounded:
 - **Only a URL carrying a view renders on demand.** `next.config.ts` rewrites a URL holding one of a route's own params
   to its twin under `src/app/query/`, which renders the narrowed view server-side. The rewrite is a routing rule rather
   than a Proxy, so the static half costs no function invocation at all. A query the route ignores (`?utm_source=`) is
-  served the static page. See `src/lib/query-routes.ts`.
+  served the static page. See `src/lib/routing/query-routes.ts`.
 - **AI training crawlers are refused the whole site.** One training crawler alone can cross the Hobby limits.
   `robots.txt` disallows `/` for GPTBot and the other documented training-only crawlers (`AI_TRAINING_CRAWLERS` in
   `src/app/robots.ts`). Search and user-fetch agents (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Googlebot`) are
@@ -127,8 +127,8 @@ What keeps it bounded:
   RSC payload. `compositionForSeating` strips the portraits it never shows — about a seventh of the most-served page's
   compressed size.
 - **The API routes are cached at the CDN.** `/api/bills` and `/api/bills/search` read their query, so Next leaves them
-  uncached; they send `s-maxage` for the shared five-minute window (`src/lib/edge-cache.ts`), so a repeated request is
-  answered by the CDN. Search matters most: each call reads up to 250 bills from every supported Congress.
+  uncached; they send `s-maxage` for the shared five-minute window (`src/lib/api/edge-cache.ts`), so a repeated request
+  is answered by the CDN. Search matters most: each call reads up to 250 bills from every supported Congress.
 - **One deployment per push, and none for a docs-only one.** See step 6 above. `deploy-vercel.yml` skips a push or pull
   request touching only `docs/` or Markdown, which would ship an identical bundle whose on-demand pages all start
   uncached.

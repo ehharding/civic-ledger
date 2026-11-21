@@ -53,6 +53,9 @@ pnpm test          # Unit tests alone, without the coverage pass
 pnpm test:coverage # Unit tests with a V8 coverage report
 ```
 
+`pnpm install` also turns on the repository's git hooks: a staged-file lint on commit, a commit-message check, and
+`pnpm check` before each push. See [Git Hooks](CONTRIBUTING.md#git-hooks).
+
 `pnpm test:coverage` writes a browsable report to `coverage/index.html`. Coverage is held at 100% and enforced by
 `pnpm check`; [CONTRIBUTING](CONTRIBUTING.md#before-opening-a-pull-request) says how, and what may be excluded from it.
 

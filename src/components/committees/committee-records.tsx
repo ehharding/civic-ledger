@@ -23,7 +23,7 @@ import {
   describeCommitteeRecordsPage,
 } from "@/lib/congress/committees/records";
 import { formatCount, formatDate, formatOrdinal } from "@/lib/format";
-import { billHref, committeeHref, committeeRecordsHref } from "@/lib/routes";
+import { billHref, committeeHref, committeeRecordsHref } from "@/lib/routing/routes";
 
 /**
  * The records an individual committee has accumulated: the bills referred to it, the reports it published, and the
@@ -40,6 +40,8 @@ import { billHref, committeeHref, committeeRecordsHref } from "@/lib/routes";
  * @see congress/committees/records.ts for what these collections are, and what this page does *not* claim about the
  *   order Congress.gov publishes them in.
  */
+
+// Tabs: one per record kind.
 
 /**
  * How many records each collection holds. Congress.gov can disagree with itself — House Agriculture's record says
@@ -104,6 +106,8 @@ function RecordsTab({ chamber, systemCode, kind, count, isCurrent }: RecordsTabP
     </li>
   );
 }
+
+// Rows: one component per record kind, and the list that holds them.
 
 /** Props for {@link ReferralRow}. */
 type ReferralRowProps = {
@@ -272,6 +276,8 @@ function RecordList({ records }: RecordListProps): JSX.Element {
 // because `useId` is a hook and this whole section is a server component — and because a committee page renders exactly
 // one pager, so there is nothing for a generated id to disambiguate.
 
+// The pager.
+
 /** The page-number field's `id`, which its label points at. */
 const PAGE_INPUT_ID: string = "committee-records-page";
 
@@ -429,6 +435,8 @@ function RecordsPager({ chamber, systemCode, kind, page, pageCount }: RecordsPag
     </nav>
   );
 }
+
+// The section.
 
 /** What {@link emptyCopy} needs to know about an empty collection. */
 type EmptyCollection = {

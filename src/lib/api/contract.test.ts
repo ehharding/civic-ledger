@@ -1,6 +1,6 @@
 /**
  * Covers the request half of the API contract as round trips: each URL the browser builds is parsed exactly as the
- * route handler does and fed to the same `api-query.ts` parser, so a change to either side that breaks the other fails.
+ * route handler does and fed to the same `api/query.ts` parser, so a change to either side that breaks the other fails.
  * The response half is a type plus {@link readApiResponse}, whose failure cases are pinned at the bottom.
  */
 import { describe, expect, it } from "vitest";
@@ -11,8 +11,8 @@ import {
   billPageRequestUrl,
   billSearchRequestUrl,
   readApiResponse,
-} from "@/lib/api-contract";
-import { MAX_QUERY_LENGTH, parseCongressQueryParam, parseOffsetParam, parseQueryParam } from "@/lib/api-query";
+} from "@/lib/api/contract";
+import { MAX_QUERY_LENGTH, parseCongressQueryParam, parseOffsetParam, parseQueryParam } from "@/lib/api/query";
 
 /** Reads a built request URL the way a route handler does, against an arbitrary origin it never sees. */
 function paramsOf(requestUrl: string): URLSearchParams {

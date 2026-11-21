@@ -57,7 +57,14 @@ describe("GlobalError", (): void => {
     // thing that threw was the layout — the case likeliest to be holding a half-built upstream URL when it did.
     render(<GlobalError error={leakyError()} />);
 
-    const [, attributes] = vi.mocked(console.error).mock.calls[0] as [string, { cause?: string }];
+    // Found by its prefix rather than taken as `calls[0]`: React warns once per module that `<html>` can't sit inside
+    // the test's `<div>` container, so whichever test renders first also gets that line, ahead of this one.
+    const [, attributes] = vi
+      .mocked(console.error)
+      .mock.calls.find(([message]: unknown[]): boolean => String(message).startsWith("[civic-ledger]")) as [
+      string,
+      { cause?: string },
+    ];
 
     expect(attributes.cause).toContain("api_key=[redacted]");
     expect(attributes.cause).not.toContain(FAKE_API_KEY);

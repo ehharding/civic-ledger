@@ -12,8 +12,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import sitemap from "@/app/sitemap";
 import { listCongresses } from "@/lib/congress/congress-history";
 import { getCurrentCongress } from "@/lib/congress/current-congress";
-import { lessons } from "@/lib/lessons";
-import { lessonHref } from "@/lib/routes";
+import { lessons } from "@/lib/learn/lessons";
+import { lessonHref } from "@/lib/routing/routes";
 
 const SITE_URL: string = "https://civic-ledger.test";
 beforeEach((): void => {

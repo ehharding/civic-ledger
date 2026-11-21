@@ -11,8 +11,15 @@ import {
   DEFAULT_COMMITTEE_RECORDS_QUERY,
 } from "@/lib/congress/committees/records";
 import { listCongresses, parseCongressParam } from "@/lib/congress/congress-history";
-import { findLesson, type Lesson, lessons } from "@/lib/lessons";
-import { billHref, committeeHref, committeeRecordsHref, congressBillsHref, lessonHref, memberHref } from "@/lib/routes";
+import { findLesson, type Lesson, lessons } from "@/lib/learn/lessons";
+import {
+  billHref,
+  committeeHref,
+  committeeRecordsHref,
+  congressBillsHref,
+  lessonHref,
+  memberHref,
+} from "@/lib/routing/routes";
 
 describe("billHref", (): void => {
   it("builds the bill detail route", (): void => {

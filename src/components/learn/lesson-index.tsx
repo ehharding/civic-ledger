@@ -3,8 +3,8 @@ import type { Route } from "next";
 import Link from "next/link";
 import type { JSX } from "react";
 
-import { type Lesson, lessonNumber, lessons } from "@/lib/lessons";
-import { lessonHref } from "@/lib/routes";
+import { type Lesson, lessonNumber, lessons } from "@/lib/learn/lessons";
+import { lessonHref } from "@/lib/routing/routes";
 
 /**
  * The learn hub's list of modules, in reading order — an `<ol>` because each module assumes the one above it. Cards

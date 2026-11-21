@@ -9,33 +9,20 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-// The Congress switcher this route renders is a client component that navigates on change, so it needs a router. Only
-// `useRouter` is replaced; `notFound` and everything else stay real, since other route tests depend on them behaving.
-vi.mock("next/navigation", async (importOriginal): Promise<typeof import("next/navigation")> => {
-  const actual: typeof import("next/navigation") = await importOriginal();
-  const noop: () => void = (): void => {};
-  return {
-    ...actual,
-    useRouter: (): ReturnType<typeof actual.useRouter> => ({
-      push: noop,
-      replace: noop,
-      prefetch: noop,
-      back: noop,
-      forward: noop,
-      refresh: noop,
-      // Next reads this only as a React `key` to drop segment state across fresh navigations. Nothing here navigates,
-      // so a constant is the honest stand-in: it says "same segment throughout", which is what actually happens.
-      bfcacheId: "test-bfcache-id",
-    }),
-  };
-});
+// The Congress switcher this route renders is a client component that navigates on change, so it needs a router. See
+// `@/test/next-router`.
+vi.mock(
+  "next/navigation",
+  async (importOriginal): Promise<typeof import("next/navigation")> =>
+    (await import("@/test/next-router")).withStubRouter(importOriginal),
+);
 
 import BillsPage, { metadata } from "@/app/bills/page";
 import { renderBillsRoute } from "@/app/bills/render";
 import type { LegislativeBill } from "@/lib/congress/bills/model";
 import { getCurrentCongress } from "@/lib/congress/current-congress";
 import { previewBills } from "@/lib/congress/upstream/fixtures";
-import type { RouteSearchParams } from "@/lib/search-params";
+import type { RouteSearchParams } from "@/lib/routing/search-params";
 
 /** Renders the route in its default view — the static half, which never reads a query. */
 async function renderPage(): Promise<void> {

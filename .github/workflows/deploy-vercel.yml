@@ -38,6 +38,8 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # Six hours by default; see the note on `timeout-minutes` in ci.yml.
+    timeout-minutes: 20
 
     # Skip pull requests from forks and from Dependabot: GitHub withholds Actions secrets from both, so the first step
     # could only fail. Dependabot is matched on the pull request's author, which stays the same on every push to it.

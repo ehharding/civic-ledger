@@ -93,7 +93,41 @@ in `tests/e2e/routes.ts` rather than through `/bills`.
 before each test, whatever your shell exports, and undoes every `vi.stubEnv`, `vi.stubGlobal`, and `vi.spyOn` after it.
 So a suite that wants the live path stubs a key with `vi.stubEnv` and moves on. It doesn't assign to `process.env`, save
 an original, or restore anything by hand. A suite that drives the adapter through a fake `fetch` takes `jsonResponse`
-and `requestedUrl` from `src/test/congress-api.ts` instead of declaring its own.
+and `requestedUrl` from `src/test/congress-api.ts` instead of declaring its own. The same cleanup resets jsdom's URL to
+`/`, since `useDirectoryUrlSync` writes the narrowed view into it and the next directory to mount would adopt it.
+
+**Tests run in a random order, and every test asserts something.** `sequence.shuffle` in `vitest.config.mts` reorders
+files and the tests inside them on every run, so a test that passes only because of what ran before it fails rather than
+waiting for a refactor to expose it. A failed run prints `Running tests with seed "…"`; replay that order with
+`pnpm test --sequence.seed=<seed>`. The usual culprits are state that outlives a test — a module-level cache, the jsdom
+URL, or a warning React logs only once per file, which is why a console spy is searched by message rather than read at
+`calls[0]`. `expect.requireAssertions` fails a test that never calls `expect`, which is almost always an assertion lost
+in a refactor.
+
+## Git Hooks
+
+`pnpm install` points git at the checked-in hooks in `.githooks/` (the `prepare` script runs
+`git config core.hooksPath .githooks`), so each check runs before the step that would otherwise publish its failure:
+
+| Hook            | Runs                                                                                 | Cost    |
+| --------------- | ------------------------------------------------------------------------------------ | ------- |
+| `pre-commit`    | `biome check --staged`: lint and format, on the staged files only                    | ~1s     |
+| `commit-msg`    | Holds the subject to `type: summary` or `type(scope): summary`, as the history reads | instant |
+| `pre-push`      | `pnpm check`, the same command CI's first step runs                                  | ~10s    |
+| `post-merge`    | Says when a pull changed `pnpm-lock.yaml` or `.nvmrc`                                | instant |
+| `post-checkout` | The same notice, on switching branches                                               | instant |
+
+The commit types are `feat`, `fix`, `chore`, `deps`, `docs`, `test`, `refactor`, `perf`, `ci`, `build`, and `revert`;
+the list lives in `.githooks/commit-msg`. Git's own generated subjects — merges, reverts, `fixup!` — pass as they are.
+
+`pre-commit` checks rather than fixes: rewriting a partly staged file would stage changes you didn't choose, so it names
+the problem and `pnpm format` fixes it. `pre-push` and the notices also warn when the running Node major isn't the one
+`.nvmrc` names, since pnpm only warns about `engines` and a different major passes `pnpm check` while describing a
+runtime the deployment doesn't have. The build and the browser tests stay in CI.
+
+Skip a hook once with `--no-verify`. A hook that can't find `pnpm` — some GUI clients run hooks with a reduced
+`PATH` — skips itself with a note rather than blocking, since CI runs the same checks. They are POSIX `sh` with no
+dependencies, in keeping with [Tooling Stays Small](#tooling-stays-small); shared helpers are in `.githooks/lib.sh`.
 
 ## Where Documentation Goes
 
@@ -137,7 +171,9 @@ default — a few current positions, so they don't have to be relitigated per pu
 
 - Biome is the formatter and linter; `lineWidth` is 120 and applies to prose in Markdown too. `pnpm lint` is the check
   and `pnpm format` is its fix — the latter runs `biome check --write`, not `biome format --write`, so it applies
-  everything `pnpm lint` can fail on rather than only the whitespace half of it.
+  everything `pnpm lint` can fail on rather than only the whitespace half of it. A recommended rule that defaults to
+  `info` severity prints without failing, so `biome.jsonc` lists each one explicitly; `pnpm check:biome-rules`, part of
+  `pnpm check`, fails when a Biome bump adds one that isn't listed yet. Its slow half is cached per Biome version.
 - Prefer a doc comment that explains _why_ over one that restates the signature. The comment density in
   `src/lib/congress/` is the house style.
 - Each comment takes the form its context calls for. JSDoc (`/** */`) documents one declaration; a note covering a group
@@ -150,7 +186,9 @@ default — a few current positions, so they don't have to be relitigated per pu
   The same goes for a function taking one options object: link its named type rather than listing its fields.
 - A module that grows past a few concerns groups its declarations by subject under one-line `//` headings
   (`bills/model.ts`, `upstream/http.ts`, the `filter.ts` pair), with each section's main type or entry point first and
-  its helpers after it. Parallel modules use parallel headings, so the member and committee filters read the same way.
+  its helpers after it. Parallel modules use parallel headings, so the member and committee filters read the same way. A
+  constant or type lives in the section that uses it, not gathered at the top of the file by kind: `bills/reads.ts`
+  keeps its search limits under `// Search.`, beside the search they bound.
 - Name the enforcement point when you state a rule — the constant, the guard, the test. A rule with no named enforcement
   point is a wish.
 - Pure, isomorphic modules (`*/filter.ts`, `bills/search.ts`, `members/seating.ts`, `format.ts`) must not import
@@ -167,7 +205,10 @@ default — a few current positions, so they don't have to be relitigated per pu
 - A new file goes in the folder named for its _subject_, not for whoever calls it — `src/components/bills/` for
   anything that draws a bill, `src/lib/congress/members/` for anything that knows what a member is. Two exceptions,
   both stated in [Architecture](docs/architecture.md): `src/components/ui/` is for pieces that could render a record
-  type they have never heard of, and `src/lib/congress/upstream/` is for the modules that talk to Congress.gov itself.
+  type they have never heard of, and `src/lib/congress/upstream/` is for the modules that talk to Congress.gov itself. A
+  module with siblings on the same subject shares a folder with them — `src/lib/api/` for this app's own API,
+  `src/lib/routing/` for its URLs, `src/lib/learn/` for the editorial content — so only modules every part of the site
+  leans on (`format.ts`, `metadata.ts`, `site.ts`) sit loose at the top of `src/lib/`.
 - Inside `src/lib/congress/<record type>/`, `model.ts` is the pure one — shapes, vocabulary, and display helpers, with
   no I/O. Anything that fetches belongs beside it under its own name, not inside it.
 - A component file is named for the single component it exports, so `BillCard` is findable at `bills/bill-card.tsx`

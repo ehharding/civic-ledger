@@ -7,7 +7,7 @@ import {
   committeeTypeLabels,
 } from "@/lib/congress/committees/model";
 import { pluralize } from "@/lib/format";
-import { committeeHref } from "@/lib/routes";
+import { committeeHref } from "@/lib/routing/routes";
 
 /** Props for {@link CommitteeCard}. */
 type CommitteeCardProps = {

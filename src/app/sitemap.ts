@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 
 import { type CongressHistoryEntry, listCongresses } from "@/lib/congress/congress-history";
-import { type Lesson, lessons } from "@/lib/lessons";
-import { congressBillsHref, lessonHref } from "@/lib/routes";
+import { type Lesson, lessons } from "@/lib/learn/lessons";
+import { congressBillsHref, lessonHref } from "@/lib/routing/routes";
 import { getSiteUrl } from "@/lib/site";
 
 /**

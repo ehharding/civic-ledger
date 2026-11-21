@@ -12,7 +12,7 @@ import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BillDirectory } from "@/components/bills/bill-directory";
-import { billSearchRequestUrl } from "@/lib/api-contract";
+import { billSearchRequestUrl } from "@/lib/api/contract";
 import type { LegislativeBill } from "@/lib/congress/bills/model";
 import { firstPreviewBill, previewBills } from "@/lib/congress/upstream/fixtures";
 import { makeBill, searchResponse } from "@/test/bills";

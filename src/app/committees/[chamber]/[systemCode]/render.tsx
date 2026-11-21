@@ -12,8 +12,8 @@ import {
 } from "@/lib/congress/committees/records";
 import { refuseDegradedRender } from "@/lib/congress/live-render";
 import { notFoundMetadata, pageMetadata } from "@/lib/metadata";
-import { committeeHref } from "@/lib/routes";
-import { type RouteSearchParams, resolveCommitteeRecordsQuery } from "@/lib/search-params";
+import { committeeHref } from "@/lib/routing/routes";
+import { type RouteSearchParams, resolveCommitteeRecordsQuery } from "@/lib/routing/search-params";
 
 /** The cached committee route's pattern, as a refused render names it. */
 export const COMMITTEE_ROUTE: string = "/committees/[chamber]/[systemCode]";
@@ -66,7 +66,7 @@ export async function committeeMetadata(params: CommitteeParams, cachedAs?: stri
  * @returns The committee page, or the 404 page when the identifiers resolve to nothing.
  * @see committeeHref
  * @see clampCommitteeRecordsPage
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export async function renderCommitteeRoute(
   params: CommitteeParams,

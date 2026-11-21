@@ -15,8 +15,8 @@ import {
   glossary,
   glossaryEntryId,
   glossaryHref,
-} from "@/lib/glossary";
-import { type Lesson, lessons } from "@/lib/lessons";
+} from "@/lib/learn/glossary";
+import { type Lesson, lessons } from "@/lib/learn/lessons";
 
 /** The terms an annotation run found, in order, as the entries they resolved to. */
 function matchedTerms(segments: GlossarySegment[]): string[] {

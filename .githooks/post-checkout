@@ -1,0 +1,9 @@
+#!/bin/sh
+# The same notice as post-merge, for switching branches. Git passes the old and new HEAD, and `1` for a branch checkout
+# (`0` for checking out a file, which can't change the lockfile under you).
+. "$(dirname "$0")/lib.sh"
+[ "$3" = "1" ] || exit 0
+changed=$(git diff --name-only "$1" "$2" 2>/dev/null)
+echo "$changed" | grep -qx "pnpm-lock.yaml" && echo "[post-checkout] pnpm-lock.yaml differs on this branch. Run \`pnpm install\`." >&2
+echo "$changed" | grep -qx ".nvmrc" && warn_node_mismatch post-checkout
+exit 0

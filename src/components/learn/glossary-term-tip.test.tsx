@@ -11,7 +11,7 @@ import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { DEFAULT_TIP_PLACEMENT, fitTipToViewport, GlossaryTermTip } from "@/components/learn/glossary-term-tip";
-import type { GlossaryTerm } from "@/lib/glossary";
+import type { GlossaryTerm } from "@/lib/learn/glossary";
 
 const entry: GlossaryTerm = {
   term: "Markup",

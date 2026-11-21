@@ -12,7 +12,7 @@ import { listCongresses } from "@/lib/congress/congress-history";
 import { getCurrentCongress } from "@/lib/congress/current-congress";
 import { refuseDegradedRender } from "@/lib/congress/live-render";
 import { pageMetadata } from "@/lib/metadata";
-import { type RouteSearchParams, resolveBillDirectoryQuery } from "@/lib/search-params";
+import { type RouteSearchParams, resolveBillDirectoryQuery } from "@/lib/routing/search-params";
 
 /** The metadata `/bills` and its `/query/bills` twin share. Both canonicalize to `/bills`. */
 export const BILLS_METADATA: Metadata = pageMetadata({
@@ -35,7 +35,7 @@ export const BILLS_METADATA: Metadata = pageMetadata({
  * @returns The directory page for the current Congress.
  * @see getCongressSnapshot
  * @see resolveBillDirectoryQuery
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export async function renderBillsRoute(
   searchParams: Promise<RouteSearchParams>,

@@ -31,7 +31,7 @@ import { refuseDegradedRender } from "@/lib/congress/live-render";
 import { previewBills } from "@/lib/congress/upstream/fixtures";
 import { formatOrdinal } from "@/lib/format";
 import { notFoundMetadata, pageMetadata } from "@/lib/metadata";
-import { billHref } from "@/lib/routes";
+import { billHref } from "@/lib/routing/routes";
 
 /**
  * The *longest* a bill page is cached: one day. Its fetches shorten that to five minutes for the current Congress; the

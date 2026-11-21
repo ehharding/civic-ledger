@@ -6,11 +6,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GET } from "@/app/api/bills/route";
-import type { BillPageResponse } from "@/lib/api-contract";
-import { MAX_BILL_OFFSET } from "@/lib/api-query";
+import type { BillPageResponse } from "@/lib/api/contract";
+import { EDGE_CACHE_CONTROL, NO_STORE_CACHE_CONTROL } from "@/lib/api/edge-cache";
+import { MAX_BILL_OFFSET } from "@/lib/api/query";
 import { getCurrentCongress } from "@/lib/congress/current-congress";
 import { firstPreviewBill } from "@/lib/congress/upstream/fixtures";
-import { EDGE_CACHE_CONTROL, NO_STORE_CACHE_CONTROL } from "@/lib/edge-cache";
 import { type RouteReply, readRouteReply } from "@/test/api-route";
 
 const { getMoreBills } = vi.hoisted(() => ({ getMoreBills: vi.fn() }));

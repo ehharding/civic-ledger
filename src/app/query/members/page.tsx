@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { JSX } from "react";
 
 import { MEMBERS_METADATA, renderMembersRoute } from "@/app/members/render";
-import type { RouteSearchParams } from "@/lib/search-params";
+import type { RouteSearchParams } from "@/lib/routing/search-params";
 
 /** The same metadata as `/members`, canonical path included. */
 export const metadata: Metadata = MEMBERS_METADATA;
@@ -18,7 +18,7 @@ type QueryMembersPageProps = {
  *
  * @param props - {@link QueryMembersPageProps}.
  * @returns The directory page, narrowed to whatever the URL asked for.
- * @see src/lib/query-routes.ts
+ * @see src/lib/routing/query-routes.ts
  */
 export default function QueryMembersPage({ searchParams }: QueryMembersPageProps): Promise<JSX.Element> {
   return renderMembersRoute(searchParams);
