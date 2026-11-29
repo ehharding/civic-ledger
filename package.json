@@ -28,7 +28,7 @@
   "dependencies": {
     "@sentry/nextjs": "^11.16.0",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.1.0",
+    "@vercel/speed-insights": "^2.1.1",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.77.0",
