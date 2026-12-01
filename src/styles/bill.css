@@ -101,8 +101,10 @@
   font-size: var(--text-4xs);
 }
 
-/* The same derivation as above against the compact 18px dot. See the file header. */
-.bill-journey--compact li::after {
+/* The same derivation as above against the compact 18px dot. See the file header. The doubled class is the dot rule's,
+   for the same reason: it matches the (0, 2, 2) of `.bill-journey li:last-child::after` above, which sets `display`
+   rather than geometry. */
+.bill-journey.bill-journey--compact li::after {
   top: 9px;
   left: calc(50% + 10px);
   width: calc(100% - 20px);

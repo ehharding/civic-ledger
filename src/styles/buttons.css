@@ -42,32 +42,6 @@
     color 160ms ease;
 }
 
-.button:hover:not(:disabled),
-.secondary-link:hover {
-  transform: translateY(-1px);
-}
-
-/* The press. Settling back below the resting position rather than only undoing the hover lift, so a click registers as
-   a thing that happened even on a control the pointer was already lifting. */
-.button:active:not(:disabled),
-.secondary-link:active {
-  transform: translateY(0) scale(0.98);
-  transition-duration: 60ms;
-}
-
-/* An icon beside a label leans the way the control goes — right for a destination, down for "more of this list". The
-   nudge is the only motion either control's icon makes, and it is decoration: the label alone says where it leads. */
-.button svg,
-.secondary-link svg {
-  flex: 0 0 auto;
-  transition: transform 200ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.secondary-link:hover svg,
-.button--primary:hover:not(:disabled) svg {
-  transform: translateX(3px);
-}
-
 /* "Load More" spends every fetch disabled, which is why this matters here: a control that answers the
    pointer — lifting, darkening, showing a pointer cursor — while deliberately refusing to be pressed is inviting the
    press it is about to ignore. So the disabled state stops reacting at all and says so by dimming. `:not(:disabled)` on
@@ -133,6 +107,36 @@
   border-color: var(--burgundy);
   color: var(--burgundy);
   background-color: var(--paper);
+}
+
+/* The states every control above shares. Last of the component rules on purpose: each variant's resting rule has to
+   precede the hover and press that change it, or the lower-specificity rule would sit after the higher one for the same
+   element — harmless here, since the two never set the same property, but the shape Biome's `noDescendingSpecificity`
+   reads as a bug. */
+.button:hover:not(:disabled),
+.secondary-link:hover {
+  transform: translateY(-1px);
+}
+
+/* The press. Settling back below the resting position rather than only undoing the hover lift, so a click registers as
+   a thing that happened even on a control the pointer was already lifting. */
+.button:active:not(:disabled),
+.secondary-link:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 60ms;
+}
+
+/* An icon beside a label leans the way the control goes — right for a destination, down for "more of this list". The
+   nudge is the only motion either control's icon makes, and it is decoration: the label alone says where it leads. */
+.button svg,
+.secondary-link svg {
+  flex: 0 0 auto;
+  transition: transform 200ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.secondary-link:hover svg,
+.button--primary:hover:not(:disabled) svg {
+  transform: translateX(3px);
 }
 
 /* The same reasoning the skip link, the seating chart, and the "Load More" spinner are already guarded by: the lift,

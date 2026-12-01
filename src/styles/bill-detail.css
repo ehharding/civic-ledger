@@ -374,7 +374,10 @@
   font-weight: 700;
 }
 
-.recorded-vote-list__roll + a {
+/* `:any-link` matches the roll-call link this always is, and lifts the selector to the (0, 2, 1) of
+   `.summary-body a:hover` above. Unrelated elements, but Biome's `noDescendingSpecificity` compares by the final
+   element alone. */
+.recorded-vote-list__roll + a:any-link {
   margin-top: var(--space-1-5);
 }
 

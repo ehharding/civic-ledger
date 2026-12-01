@@ -263,20 +263,20 @@
   border-top: 1px solid var(--line);
 }
 
-/* A grid rather than a flex row with `space-between`, for the centering: the two step groups are different widths
-   ("First Previous" runs wider than "Next Last"), so distributing the free space between three flex items puts the
-   page field a dozen pixels off the column's center — close enough to look like a mistake rather than a choice. Equal
-   `1fr` end tracks center it against the page, not against its neighbors. */
-.committee-records__pager-steps:last-child {
-  justify-self: end;
-}
-
 /* The two backward steps, and the two forward ones. Grouped rather than laid out as four siblings so "First Previous"
    holds together at one edge and "Next Last" at the other. */
 .committee-records__pager-steps {
   display: flex;
   align-items: center;
   gap: var(--space-0-5);
+}
+
+/* A grid rather than a flex row with `space-between`, for the centering: the two step groups are different widths
+   ("First Previous" runs wider than "Next Last"), so distributing the free space between three flex items puts the
+   page field a dozen pixels off the column's center — close enough to look like a mistake rather than a choice. Equal
+   `1fr` end tracks center it against the page, not against its neighbors. */
+.committee-records__pager-steps:last-child {
+  justify-self: end;
 }
 
 .committee-records__pager-step {

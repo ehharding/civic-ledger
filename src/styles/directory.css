@@ -64,11 +64,6 @@
   transition: border-color 160ms ease;
 }
 
-.congress-switcher select:hover,
-.directory-facet select:hover {
-  border-color: var(--line-dark);
-}
-
 .congress-switcher select {
   min-width: 220px;
 }
@@ -122,6 +117,14 @@
    here would still win and break the narrow layout. */
 .directory-facet--sort select {
   min-width: 176px;
+}
+
+/* The shared dropdown hover, after every width rule above rather than beside the shared rule it belongs with, so no
+   `select` rule here follows a more specific one (Biome's `noDescendingSpecificity`). Only the border changes, which
+   none of the width rules touch. */
+.congress-switcher select:hover,
+.directory-facet select:hover {
+  border-color: var(--line-dark);
 }
 
 /* Browsers render an optgroup heading in italics by default, which reads as emphasis rather than as a grouping. Stating

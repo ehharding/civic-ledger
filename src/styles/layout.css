@@ -337,7 +337,9 @@
   font-weight: 700;
 }
 
-.detail-backlink a {
+/* `:any-link` matches the one link DetailBackLink renders, and lifts the selector to the (0, 2, 1) of
+   `.primary-nav a:hover` above, which Biome's `noDescendingSpecificity` compares it against by element alone. */
+.detail-backlink a:any-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-0-5);

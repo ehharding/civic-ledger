@@ -66,7 +66,9 @@
   font-size: var(--text-2xl);
 }
 
-.trust-grid p {
+/* `:not(.section-kicker)` for the body copy, the idiom `.reading-card` above uses; it also brings this up to that
+   rule's (0, 2, 1), which Biome's `noDescendingSpecificity` compares it against by element alone. */
+.trust-grid p:not(.section-kicker) {
   margin-top: var(--space-1);
   color: var(--ink-soft);
   font-size: var(--text-md);

@@ -191,7 +191,9 @@
   font-size: var(--text-6xl);
 }
 
-.principle p {
+/* `:not(.section-kicker)` for the body copy, the idiom `.glossary-entry` above uses; it also brings this up to that
+   rule's (0, 2, 1), which Biome's `noDescendingSpecificity` compares it against by element alone. */
+.principle p:not(.section-kicker) {
   max-width: 65ch;
   margin-top: var(--space-2);
   color: var(--ink-soft);

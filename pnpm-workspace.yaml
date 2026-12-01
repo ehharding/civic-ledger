@@ -1,7 +1,6 @@
-# `@sentry/cli`'s install script downloads the binary the source-map upload shells out to; without it, stack traces name
-# minified chunks. The upload only runs when `SENTRY_AUTH_TOKEN` is set.
+# The only dependencies whose install scripts may run. Sentry's source-map upload no longer needs an entry: its bundler
+# plugins ship the CLI as the pure-JS `sentry` package, which has no install script.
 allowBuilds:
-  "@sentry/cli": true
   esbuild: true
   sharp: true
 
