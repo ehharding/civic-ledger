@@ -33,8 +33,8 @@ jobs:
 
       # Dependabot proposes updates; it does not report an advisory published against a version the lockfile already
       # pins. Gated at `high` because the dependencies are almost all build and test tooling — lower it if a runtime
-      # dependency makes that the wrong bar. How a finding is closed: `overrides` and `auditConfig` in
-      # pnpm-workspace.yaml.
+      # dependency makes that the wrong bar. How a finding is closed: `overrides`, or as a last resort `audit.ignore`,
+      # in pnpm-workspace.yaml.
       - name: Audit Dependencies
         run: pnpm audit --audit-level high
 

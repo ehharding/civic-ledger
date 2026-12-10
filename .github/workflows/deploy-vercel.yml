@@ -33,7 +33,7 @@ concurrency:
 #   reach it, and pnpm 12 fails on a skipped build script. It names a package that file already trusts.
 # - The pin caps the Node major `engines` may name, since `vercel build` checks it against its own table.
 env:
-  VERCEL_CLI: vercel@68.6.0
+  VERCEL_CLI: vercel@68.9.0
 
 jobs:
   deploy:

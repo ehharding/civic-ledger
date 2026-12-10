@@ -23,16 +23,6 @@ minimumReleaseAge: 1440
 overrides:
   "@esbuild-kit/core-utils>esbuild": "^0.25.0"
 
-# Advisories `pnpm audit` is told to skip, each by its exact GHSA ID. This is the last resort after an override: it is
-# for a finding with no fixed version to override *to*, and it silences only that one advisory — any other finding
-# against the same package still fails CI.
-#
-# GHSA-fc5q-39xc-vjpf (picomatch <= 4.0.7, ReDoS via repeated extglobs, high): no patched release exists. Exploiting it
-# requires an attacker-supplied glob pattern, and picomatch is reached only through build and test tooling whose
-# patterns come from this repository's own config; nothing at runtime matches globs.
-#
-# Remove this the day picomatch ships a fix: delete the entry, run `pnpm update`, and `pnpm audit --audit-level high`
-# should come back clean. If it still reports this advisory after that, the fixed version has not reached the tree yet.
-auditConfig:
-  ignoreGhsas:
-    - GHSA-fc5q-39xc-vjpf
+# No advisories are ignored. If one with no fixed version to override *to* ever needs skipping, list its exact GHSA ID
+# under `audit.ignore` (not `auditConfig.ignoreGhsas`, which pnpm 12.28 deprecated and pnpm 13 will not read), with a
+# comment saying why it cannot reach production and when to remove it.
